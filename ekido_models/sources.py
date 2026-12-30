@@ -1,0 +1,50 @@
+"""Every source of training or test data, with its licence and how we may use it.
+
+A source may be used only if it is listed here, with its licence read on its own page, and `use` is not "no".
+This list is the rule: the check in `check.py` and the tests read it.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+# Licences that allow training a model we sell, if we name the source.
+COMMERCIAL_OK = {"apache-2.0", "mit", "cc-by-4.0", "cc-by-sa-4.0", "odc-by", "cc0-1.0"}
+
+
+@dataclass(frozen=True)
+class Source:
+    name: str
+    url: str
+    licence: str
+    what: str
+    use: str  # "train", "test", "train+test", "check" (licence still to be read) or "no"
+    why: str = ""
+
+
+SOURCES = (
+    Source("Sangraha (AI4Bharat)", "https://huggingface.co/datasets/ai4bharat/sangraha", "cc-by-4.0",
+           "Hindi text: 34.5 billion tokens, partly translated and partly in Latin letters", "train"),
+    Source("COMI-LINGUA (IIT Gandhinagar)", "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA", "cc-by-4.0",
+           "Real Hinglish, labelled by three people", "train+test"),
+    Source("FineWeb-2", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2", "odc-by", "Web text in many languages", "train"),
+    Source("Aya dataset", "https://huggingface.co/datasets/CohereLabs/aya_dataset", "apache-2.0", "Instructions and answers, Hindi included", "train"),
+    Source("IndicAlign", "https://huggingface.co/datasets/ai4bharat/indic-align", "cc-by-4.0", "Instructions and answers in Indian languages", "train"),
+    Source("Aksharantar", "https://huggingface.co/datasets/ai4bharat/Aksharantar", "cc", "Hindi words in Devanagari and in Latin letters", "check",
+           "The page says only \"cc\": find which licence before use."),
+    Source("Sealed reviews of 30 Dec 2026", "https://github.com/ekido-ai/ekido-core/tree/main/experiments/recipes/review-sentiment-more-hinglish",
+           "ekido", "300 test reviews written by an AI agent", "test", "Test only. Whether the writing tool's terms allow more is still to be checked."),
+    Source("900 training reviews of 30 Dec 2026", "https://github.com/ekido-ai/ekido-core/tree/main/experiments/recipes/review-sentiment-more-hinglish",
+           "ekido", "Written with a hosted model's tool", "no",
+           "The tool's terms for training on its output are not checked yet."),
+    Source("Answers of Gemini or any hosted model", "https://ai.google.dev/gemini-api/terms", "terms", "Text written by a hosted model", "no",
+           "Their terms forbid training competing models. Use an open model under Apache 2.0 as the teacher instead."),
+    Source("Mendeley Hinglish sentiment, YouTube comments, scraped tweets", "", "unknown", "Hinglish sentiment sets found on 30 Dec 2026", "no",
+           "No clear licence, or taken from social media."),
+)
+
+ALLOWED_USES = {"train", "test", "train+test", "check", "no"}
+
+
+def usable(source: Source) -> bool:
+    """True if the source may be used for training today."""
+    return "train" in source.use and source.licence in COMMERCIAL_OK

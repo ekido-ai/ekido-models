@@ -1,0 +1,2 @@
+# The checks in ekido_models need only the Python standard library.
+# Training and evaluation run on Kaggle or a rented GPU; their packages are listed in each notebook.

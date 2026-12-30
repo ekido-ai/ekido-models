@@ -1,0 +1,23 @@
+# Weights, data and caches never go into git: they are too large, and some data may only be used, not shared.
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+*.arrow
+data/raw/
+data/work/
+checkpoints/
+runs/
+wandb/
+.cache/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.key
+*.pem

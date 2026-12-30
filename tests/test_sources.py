@@ -1,0 +1,37 @@
+import unittest
+from dataclasses import replace
+
+from ekido_models import check, sources
+
+
+class Sources(unittest.TestCase):
+    def test_the_list_as_it_is_has_no_problem(self):
+        self.assertEqual(check.problems_in_sources(), [])
+
+    def test_hosted_model_answers_are_never_training_data(self):
+        for s in sources.SOURCES:
+            if s.licence == "terms":
+                self.assertEqual(s.use, "no", s.name)
+
+    def test_a_source_without_an_allowed_licence_cant_be_used_for_training(self):
+        bad = replace(sources.SOURCES[0], name="x", licence="cc-by-nc-4.0")
+        self.assertFalse(sources.usable(bad))
+        old = sources.SOURCES
+        try:
+            check.SOURCES = (*old, bad)
+            self.assertTrue(any("isn't on the allowed list" in p for p in check.problems_in_sources()))
+        finally:
+            check.SOURCES = old
+
+    def test_a_refused_source_says_why(self):
+        bad = replace(sources.SOURCES[0], name="y", use="no", why="")
+        old = sources.SOURCES
+        try:
+            check.SOURCES = (*old, bad)
+            self.assertTrue(any("says why" in p for p in check.problems_in_sources()))
+        finally:
+            check.SOURCES = old
+
+
+if __name__ == "__main__":
+    unittest.main()
