@@ -32,6 +32,21 @@ class Sources(unittest.TestCase):
         finally:
             check.SOURCES = old
 
+    def test_fineweb_english_is_usable(self):
+        matches = [s for s in sources.SOURCES if s.name == "FineWeb (English)"]
+        self.assertEqual(len(matches), 1)
+        fw = matches[0]
+        self.assertEqual(fw.url, "https://huggingface.co/datasets/HuggingFaceFW/fineweb")
+        self.assertEqual(fw.licence, "odc-by")
+        self.assertTrue(sources.usable(fw))
+
+    def test_comi_lingua_excludes_translation_and_normalisation(self):
+        comi = next(s for s in sources.SOURCES if "COMI-LINGUA" in s.name)
+        self.assertIn("Sentences", comi.what)
+        self.assertIn("language labels", comi.what)
+        self.assertIn("Llama 3.3", comi.why)
+        self.assertIn("GPT-OSS", comi.why)
+
 
 if __name__ == "__main__":
     unittest.main()

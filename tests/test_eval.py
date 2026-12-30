@@ -1,9 +1,10 @@
+import csv
 import hashlib
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ekido_models.eval import check_disjoint, lines, paired, score
+from ekido_models.eval import MLI_ANNOTATOR_COLS, check_disjoint, lines, load_comi_mli, paired, score, score_mli
 
 
 class ReviewTests(unittest.TestCase):
@@ -52,3 +53,51 @@ class ReviewTests(unittest.TestCase):
             paired(old, new[::-1])
         with self.assertRaises(ValueError):
             paired(old, new[:-1])
+
+    def test_load_comi_mli_majority_and_drops(self):
+        header = ["Sentences", *MLI_ANNOTATOR_COLS]
+        sample = [
+            ["First sentence", "hi", "hi", "hi"],
+            ["Second sentence", "en", "hi", " EN "],
+            ["Third sentence", " HI ", "", "hi"],
+            ["Tie three ways", "hi", "en", "other"],
+            ["Tie with blank", "hi", "en", ""],
+            ["Single vote only", "hi", "", ""],
+            ["All blank", "", "", ""],
+            ["   ", "hi", "hi", "hi"],
+        ]
+        with TemporaryDirectory(dir=".") as folder:
+            path = Path(folder) / "MLI_test.csv"
+            with path.open("w", encoding="utf-8-sig", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(header)
+                writer.writerows(sample)
+            rows, dropped = load_comi_mli(path)
+            self.assertEqual(dropped, 5)
+            self.assertEqual(rows, [
+                {"text": "First sentence", "label": "hi"},
+                {"text": "Second sentence", "label": "en"},
+                {"text": "Third sentence", "label": "hi"},
+            ])
+
+            bad_path = Path(folder) / "bad.csv"
+            with bad_path.open("w", encoding="utf-8", newline="") as f:
+                csv.writer(f).writerow(["Sentences", "Wrong"])
+            with self.assertRaisesRegex(ValueError, "missing columns"):
+                load_comi_mli(bad_path)
+
+    def test_score_mli(self):
+        rows = [
+            {"text": "s1", "label": "hi"},
+            {"text": "s2", "label": "hi"},
+            {"text": "s3", "label": "en"},
+        ]
+        result = score_mli(rows, [" HI ", "en", "en"])
+        self.assertEqual(result["rows"], 3)
+        self.assertEqual(result["right"], 2)
+        self.assertEqual(result["label"], {"hi": "1/2", "en": "1/1"})
+        self.assertEqual(result["answers"][0]["answer"], " HI ")
+        self.assertTrue(result["answers"][0]["passed"])
+        self.assertFalse(result["answers"][1]["passed"])
+        with self.assertRaises(ValueError):
+            score_mli(rows, ["hi"])

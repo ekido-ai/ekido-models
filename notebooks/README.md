@@ -9,6 +9,12 @@ One Kaggle notebook per step. Nothing in them needs a key or a login: models and
 | `step0a_teachers.ipynb` | Checks that our pinned versions (transformers 5.25, llama.cpp `b1b770d`) load Qwen3.5-2B and Gemma 4 E2B. Then Gemma 4 26B-A4B and Gemma 4 31B (4-bit, over both GPUs) answer the 300 sealed and the 150 older reviews, without and with 6 examples, and their speed is measured | about 3 to 5 hours |
 | `step0b_candidates.ipynb` | Qwen3.5-2B and Gemma 4 E2B, one per GPU: scored untrained, trained exactly like our model of 30 Dec (1,001 rows, fp16), scored again, and compared row by row with that model (264 and 268 of 300) | about 2 to 4 hours |
 
+## Step 1: read Hindi and Hinglish text
+
+| Notebook | What it does | Accelerator | Kaggle time |
+|---|---|---|---|
+| `step1a_data.ipynb` | Streams about 450 million characters of Hindi (Sangraha verified), romanised Hindi (Sangraha synthetic `hin_Latn`), Hinglish (COMI-LINGUA `Sentences` column only) and English (FineWeb `sample-10BT`). Filters by length, script, duplicates, personal data and test contamination (300 sealed reviews, 150 older reviews and all COMI-LINGUA test sentences). Writes gzip JSON-lines shards (~100 MB each), `manifest.json` and `README.md` to `/kaggle/working/results/step1a_data/` | **CPU (no GPU needed)**, Internet on | about 20 to 45 minutes |
+
 Every step records its own error and the notebook goes on, so a failure costs one part, not the whole session.
 
 ## How to run one
