@@ -26,9 +26,20 @@ Every step records its own error and the notebook goes on, so a failure costs on
 ## How to run one
 
 1. kaggle.com, sign in, **Create > New Notebook**, then **File > Import Notebook** and choose the `.ipynb` file from this folder.
-2. On the right: **Accelerator: GPU T4 x2**, **Internet: on**. (Internet needs a phone-verified account.)
+2. On the right: **Accelerator: GPU T4 x2** (or **GPU T4** for a single GPU — the queue usually starts much sooner), **Internet: on**. (Internet needs a phone-verified account.)
 3. **Run all** (or **Save Version > Save & Run All** to run it in the background, so you can close the browser).
 4. When it ends: the last cell prints a summary. Open the **Output** tab and download the folder `results/`. Send it to us; we put it into `results/` here with a README.
 
-The two notebooks don't depend on each other. Running both in the same week uses about 6 to 9 of the roughly 30 free GPU hours.
+## Running on one T4 instead of two
+
+All four GPU notebooks (`step0a`, `step0b`, `research_a`, `research_b`) count the GPUs at the start and record the count in `settings.json`. With two T4s they run exactly as before. With one **GPU T4** they switch on their own:
+
+- **`step0a_teachers.ipynb`** (about 3 to 6 hours): the Qwen3.5-2B and Gemma 4 E2B loading checks stay (one after the other on GPU 0). Only `gemma-4-26B-A4B-it` Q4_0 runs as a teacher: it tries `--n-gpu-layers` from high to low until `llama-server` starts and passes a quick test, records the number used, and runs with `--parallel 2` and a smaller context (`4096`). The 31B teacher is skipped with the reason `"needs two GPUs"`.
+- **`step0b_candidates.ipynb`** (about 4 to 7.5 hours): Qwen3.5-2B and Gemma 4 E2B run one after the other on GPU 0, freeing the GPU between them.
+- **`research_a_loops.ipynb`** (about 1.5 to 4.5 hours): `control` and `loops` run one after the other on GPU 0.
+- **`research_b_tokens.ipynb`** (about 3.5 to 6.5 hours): `control`, `plus_2k`, and `plus_8k` run one after the other on GPU 0. `llama.cpp` still builds on CPU during the last arm (or right after if that arm is skipped).
+
+In `step0b`, `research_a`, and `research_b`, before starting a later arm on one GPU, the notebook checks the 11.5-hour session budget. If there is not enough time left, it records which arm was skipped and why instead of stopping with nothing.
+
+The two step 0 notebooks don't depend on each other. Running both in the same week uses about 6 to 9 of the roughly 30 free GPU hours.
 | `research_b_tokens.ipynb` | Tests adding +2,000 and +8,000 Hindi/Hinglish tokens to `Qwen/Qwen2.5-0.5B-Instruct` by continued BPE (arXiv 2610.15373) with mean-of-pieces embedding init, two-stage adaptation (arXiv 2607.15232) and the 30 Dec task training, against a same-training control arm. Measures tokens/100 chars, held-out COMI-LINGUA bits per character, 300/150 scores with paired comparison, generation speed, peak memory, and `llama.cpp` `b1b770d` f16 GGUF conversion + 20-review agreement. Small reading sample (~3–3.5M base tokens/stage), far below the ~200M tokens where arXiv 2406.14670 finds recovery | **GPU T4 x2** (fp16), Internet on | about 2 to 4 hours |
