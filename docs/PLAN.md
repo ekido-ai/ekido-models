@@ -35,6 +35,7 @@ Ends with: one base and one teacher picked by numbers.
 Ends with: Hinglish and Hindi up clearly on the sealed test and held-out COMI-LINGUA loss, English not down. If not, stop and rethink before step 2.
 
 **Step 2: the sellers' work, at scale (the core of Tasuki Stride)**
+- The job catalogue is `ekido_models/jobs.py` and the generator notebook is `notebooks/step2a_seller_data.ipynb`.
 - About 30 to 50 seller jobs: sorting customer messages, drafting replies in the customer's language, reviews with their reason, listings from attributes (Hindi too), invoices and orders to JSON, returns, FAQs answered only from the seller's own text, Hinglish/Hindi/English translation.
 - 5,000 to 20,000 rows per job, 200,000 to 1 million in all. Sources: the open teacher; our own generators in ekido-core (`experiments/recipes/generate_*.py`) rewritten into real-sounding text by the teacher; public sets after checking where they come from (IndicAlign, Aya); later real pilot data with the seller's written consent.
 - Variety on purpose: product category, language and script, length, tone, typos, hard cases (sarcasm, two problems in one message).

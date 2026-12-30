@@ -47,6 +47,14 @@ class Sources(unittest.TestCase):
         self.assertIn("Llama 3.3", comi.why)
         self.assertIn("GPT-OSS", comi.why)
 
+    def test_teacher_output_source_is_usable_for_train_and_test(self):
+        matches = [s for s in sources.SOURCES if "Gemma 4 26B-A4B-it" in s.name]
+        self.assertEqual(len(matches), 1)
+        t = matches[0]
+        self.assertEqual(t.licence, "apache-2.0")
+        self.assertEqual(t.use, "train+test")
+        self.assertTrue(sources.usable(t))
+
 
 if __name__ == "__main__":
     unittest.main()
