@@ -12,7 +12,7 @@ On 30 Dec 2026 our trained Qwen2.5-1.5B got 90/90 English, but 100/120 Hinglish 
 | Weights | Private until step 1 is done; then Piyush decides open or closed |
 | Hinglish data | Real text with a clear licence (COMI-LINGUA, Sangraha) plus text written by an open teacher (Gemma 4 26B-A4B or 31B, Apache 2.0). Never a hosted model's answers |
 | Success, v0 | On the 300 sealed reviews: Hinglish above 100/120, Hindi above 79/90, English not below 89/90, the paired 95% range of the gain above zero. Then compared with Gemini (gate 1, Vaibhav) |
-| Name | **Tasuki** (襷): the sash ekiden runners hand to the next runner, as Ekido hands work from device to device. Versions like Tasuki 2B; Tasuki Mini for phones later |
+| Name | **Tasuki** (襷): the sash ekiden runners hand to the next runner, as Ekido hands work from device to device. The first model is **Tasuki Stride** (~2B). Later models keep the running theme in English: Tasuki Sprint (small, phones), Tasuki Marathon (bigger) |
 | Today's 900 reviews | The open teacher rewrites them from the same brief (minutes on Kaggle). The source list stays complete and true; no source is left out of it |
 
 ## Steps
