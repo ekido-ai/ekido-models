@@ -1,4 +1,4 @@
-# The plan for ekido-base (decided 30 Dec 2026)
+# The plan for Tasuki (decided 30 Dec 2026)
 
 ## Context
 On 30 Dec 2026 our trained Qwen2.5-1.5B got 90/90 English, but 100/120 Hinglish and 79/90 Hindi on 300 sealed reviews. 900 more Hinglish training rows changed it by about one answer (`ekido-core/experiments/results/review-sentiment-hinglish-20261230`). The base model has to know the languages better. Repo: `ekido-ai/ekido-models` (public code; no weights or data in git). The research behind it is in our private notes.
@@ -12,7 +12,7 @@ On 30 Dec 2026 our trained Qwen2.5-1.5B got 90/90 English, but 100/120 Hinglish 
 | Weights | Private until step 1 is done; then Piyush decides open or closed |
 | Hinglish data | Real text with a clear licence (COMI-LINGUA, Sangraha) plus text written by an open teacher (Gemma 4 26B-A4B or 31B, Apache 2.0). Never a hosted model's answers |
 | Success, v0 | On the 300 sealed reviews: Hinglish above 100/120, Hindi above 79/90, English not below 89/90, the paired 95% range of the gain above zero. Then compared with Gemini (gate 1, Vaibhav) |
-| Name | Later. Working name `ekido-base` |
+| Name | **Tasuki** (襷): the sash ekiden runners hand to the next runner, as Ekido hands work from device to device. Versions like Tasuki 2B; Tasuki Mini for phones later |
 | Today's 900 reviews | The open teacher rewrites them from the same brief (minutes on Kaggle). The source list stays complete and true; no source is left out of it |
 
 ## Steps
@@ -36,7 +36,7 @@ Ends with: Hinglish and Hindi up clearly on the sealed test and COMI-LINGUA test
 - Our five recipe formats, Aya and IndicAlign Hindi instructions, and teacher-written Hinglish reviews, tickets, product texts and messages.
 - Then the v0 success test above, and the same training of the customer tasks on top of it as a customer job would do.
 
-**Step 3: make it an Ekido base**
+**Step 3: make Tasuki an Ekido base**
 - Fingerprint (commit hash of the weights repo), model card listing every source and licence.
 - Stored privately (Kaggle model or a private Hugging Face repo; Piyush makes the account).
 - Added to `ekido-core/packages/ekido_core/ekido_core/job_spec.py` `MODEL_REVISIONS` with its pinned revision, in a new core version; prices in `quotes.py`. The signed job terms name it, so each payout proof shows which Ekido base a model started from (GPUChain).

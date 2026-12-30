@@ -1,6 +1,8 @@
 # ekido-models
 
-Ekido's own base model for **Hindi and Hinglish**, made by fine-tuning an open-weight model. Every model a customer trains on Ekido will start from it, on our servers and on phones.
+**Tasuki** (襷), Ekido's own base model for **Hindi and Hinglish**, made by fine-tuning an open-weight model. Every model a customer trains on Ekido will start from it, on our servers and on phones.
+
+The name: Ekido comes from *ekiden*, the Japanese relay race, and the tasuki is the sash each runner hands to the next. Ekido hands work from device to device in the same way.
 
 **Status: research.** The plan: [docs/PLAN.md](docs/PLAN.md). No model has been trained here yet. Every result, a failed one too, goes into `results/` with its raw files.
 
