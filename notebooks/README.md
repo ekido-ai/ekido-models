@@ -15,6 +15,12 @@ One Kaggle notebook per step. Nothing in them needs a key or a login: models and
 |---|---|---|---|
 | `step1a_data.ipynb` | Streams about 450 million characters of Hindi (Sangraha verified), romanised Hindi (Sangraha synthetic `hin_Latn`), Hinglish (COMI-LINGUA `Sentences` column only) and English (FineWeb `sample-10BT`). Filters by length, script, duplicates, personal data and test contamination (300 sealed reviews, 150 older reviews and all COMI-LINGUA test sentences). Writes gzip JSON-lines shards (~100 MB each), `manifest.json` and `README.md` to `/kaggle/working/results/step1a_data/` | **CPU (no GPU needed)**, Internet on | about 20 to 45 minutes |
 
+## Step 2: the sellers' work, at scale
+
+| Notebook | What it does | Accelerator | Kaggle time |
+|---|---|---|---|
+| `step2a_seller_data.ipynb` | Runs an open teacher (`ggml-org/gemma-4-26B-A4B-it-GGUF` Q4_0 by default, pinned revision) behind `llama-server` for the 30 jobs in `ekido_models/jobs.py`, scaled by `ROUND` (`1` = 10% of target). Generates inputs from seeded variety settings, asks the teacher twice independently for each output, keeps rows where both agree and pass the job's check, drops exact and near duplicates (90% words shared), and cuts a sealed test split per job by input seed before filtering. Writes gzip JSON-lines per job and `manifest.json` to `/kaggle/working/results/step2a_seller_data/` | GPU T4 x2 (or GPU T4), Internet on | depends on `ROUND` and `ONLY_JOBS` (see summary) |
+
 ## Research track
 
 | Notebook | What it does | Accelerator | Kaggle time |
