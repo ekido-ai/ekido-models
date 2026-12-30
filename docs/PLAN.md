@@ -22,15 +22,17 @@ Every step: a Kaggle notebook in `ekido-models/notebooks/`, a result folder in `
 1. Check first: transformers 5.25 (pinned in ekido-workers) and our llama.cpp pin `b1b770d` load Qwen3.5-2B and Gemma 4 E2B. If not, that is a blocker to solve before step 3, and noted.
 2. Teachers Gemma 4 26B-A4B and 31B (4-bit GGUF, 17 to 18 GB, across both T4s via llama.cpp) answer the 300 sealed + 150 older reviews. Speed measured. A teacher below our 268/300 is useless as a teacher.
 3. Both candidates, untrained and after the same task training as on 30 Dec (`experiments/recipes/review-sentiment-more-hinglish/run.py` settings, 1,001 rows), on the same tests.
-4. A Hinglish test from COMI-LINGUA (one labelled task, chosen after reading its card), held out of all later training.
+4. A Hinglish test from COMI-LINGUA, held out of all later training. Its "main language" labels turned out to be 4,945 Hindi to 55 English, useless as a score, so the measure is the loss on held-out real COMI-LINGUA sentences, split into Latin-letter and Devanagari Hinglish, next to our task tests.
 Ends with: one base and one teacher picked by numbers.
 
 **Step 1: the base reads Hindi and Hinglish (about 20 to 30 Kaggle hours)**
+- The reading material is built by `notebooks/step1a_data.ipynb` (CPU only); COMI-LINGUA's translation (`MT`) and normalisation (`TN`) columns are excluded because they started from Llama 3.3 and GPT-OSS outputs, and Llama's licence requires "Llama" in the name of any model trained on its outputs.
 - Mix: Sangraha checked Hindi, Sangraha Latin-letter Hindi, COMI-LINGUA text (minus the test part), teacher-written Hinglish business text, and about 30% English so it doesn't forget.
 - First size: about 100 million tokens. On 30 Dec the laptop did ~1,450 tokens/s for 1.5B; measure the T4 speed in step 0 and size from that.
 - LoRA continued pre-training in fp16 (T4 has no bf16); watch for loss spikes, keep checkpoints.
 - Every row carries its source; `ekido_models/sources.py` and its CI check decide what may go in.
-Ends with: Hinglish and Hindi up clearly on the sealed test and COMI-LINGUA test, English not down. If not, stop and rethink before step 2.
+- Sangraha's Latin-letter Hindi is machine-transliterated ("ack" for "ek", "haye" for "hai"); its share is checked against the real Hinglish loss and lowered if it teaches wrong spellings.
+Ends with: Hinglish and Hindi up clearly on the sealed test and held-out COMI-LINGUA loss, English not down. If not, stop and rethink before step 2.
 
 **Step 2: task instructions (about 5 to 10 Kaggle hours)**
 - Our five recipe formats, Aya and IndicAlign Hindi instructions, and teacher-written Hinglish reviews, tickets, product texts and messages.
