@@ -15,6 +15,12 @@ One Kaggle notebook per step. Nothing in them needs a key or a login: models and
 |---|---|---|---|
 | `step1a_data.ipynb` | Streams about 450 million characters of Hindi (Sangraha verified), romanised Hindi (Sangraha synthetic `hin_Latn`), Hinglish (COMI-LINGUA `Sentences` column only) and English (FineWeb `sample-10BT`). Filters by length, script, duplicates, personal data and test contamination (300 sealed reviews, 150 older reviews and all COMI-LINGUA test sentences). Writes gzip JSON-lines shards (~100 MB each), `manifest.json` and `README.md` to `/kaggle/working/results/step1a_data/` | **CPU (no GPU needed)**, Internet on | about 20 to 45 minutes |
 
+## Research track
+
+| Notebook | What it does | Accelerator | Kaggle time |
+|---|---|---|---|
+| `research_a_loops.ipynb` | Retrofits recurrent depth into `Qwen/Qwen2.5-0.5B-Instruct` (layers `[6, 18)` looped with a gated re-entry bridge, arXiv:2608.11233, and a recurrence curriculum, arXiv:2511.07384). Runs `control` (`k=1`) and `loops` (curriculum over `{1, 2, 4}`) in parallel, one per T4: short reading sample (~8M tokens from Sangraha and COMI-LINGUA `Sentences` only), then the 1,001-row task training of 30 Dec in fp16. Scores the 300 sealed and 150 older reviews, Hinglish bits per character, speed and peak memory at `k=1, 2, 4, 6` | GPU T4 x2, Internet on | about 1 to 3 hours |
+
 Every step records its own error and the notebook goes on, so a failure costs one part, not the whole session.
 
 ## How to run one
