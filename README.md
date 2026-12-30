@@ -1,4 +1,4 @@
-# ekido-models
+# tasuki
 
 **Tasuki** (襷), Ekido's own base model for **Hindi and Hinglish**, made by fine-tuning an open-weight model. Every model a customer trains on Ekido will start from it, on our servers and on phones.
 

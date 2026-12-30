@@ -16,7 +16,7 @@ On 30 Dec 2026 our trained Qwen2.5-1.5B got 90/90 English, but 100/120 Hinglish 
 | Today's 900 reviews | The open teacher rewrites them from the same brief (minutes on Kaggle). The source list stays complete and true; no source is left out of it |
 
 ## Steps
-Every step: a Kaggle notebook in `ekido-models/notebooks/`, a result folder in `ekido-models/results/<what>-<date>/` with settings, every answer and the limits; a PR with the report. Piyush only opens the notebook, picks GPU T4 x2 and presses Run.
+Every step: a Kaggle notebook in `tasuki/notebooks/`, a result folder in `tasuki/results/<what>-<date>/` with settings, every answer and the limits; a PR with the report. Piyush only opens the notebook, picks GPU T4 x2 and presses Run.
 
 **Step 0: choose the base and the teacher (about 3 to 5 Kaggle hours)**
 1. Check first: transformers 5.25 (pinned in ekido-workers) and our llama.cpp pin `b1b770d` load Qwen3.5-2B and Gemma 4 E2B. If not, that is a blocker to solve before step 3, and noted.
@@ -77,6 +77,6 @@ If A works, Tasuki Stride gets a loop dial: the same weights, 1 loop on a phone,
 
 ## Verification
 - Each notebook writes its result folder; I re-score every answer file locally with `passes()` and compare with the notebook's numbers.
-- `ekido-models` CI: unit tests and `python -m ekido_models.check` (licences, no file over 2 MB).
+- `tasuki` CI: unit tests and `python -m ekido_models.check` (licences, no file over 2 MB).
 - The sealed test file's sha256 (`d97710c1...`) is checked in every run; no sealed row may appear in any training mix (checked by text).
 - Before step 3: one customer-style job trained from the Ekido base on Kaggle, then served as GGUF and its answers compared with the notebook's.
