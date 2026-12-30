@@ -34,9 +34,14 @@ Ends with: one base and one teacher picked by numbers.
 - Sangraha's Latin-letter Hindi is machine-transliterated ("ack" for "ek", "haye" for "hai"); its share is checked against the real Hinglish loss and lowered if it teaches wrong spellings.
 Ends with: Hinglish and Hindi up clearly on the sealed test and held-out COMI-LINGUA loss, English not down. If not, stop and rethink before step 2.
 
-**Step 2: task instructions (about 5 to 10 Kaggle hours)**
-- Our five recipe formats, Aya and IndicAlign Hindi instructions, and teacher-written Hinglish reviews, tickets, product texts and messages.
-- Then the v0 success test above, and the same training of the customer tasks on top of it as a customer job would do.
+**Step 2: the sellers' work, at scale (the core of Tasuki Stride)**
+- About 30 to 50 seller jobs: sorting customer messages, drafting replies in the customer's language, reviews with their reason, listings from attributes (Hindi too), invoices and orders to JSON, returns, FAQs answered only from the seller's own text, Hinglish/Hindi/English translation.
+- 5,000 to 20,000 rows per job, 200,000 to 1 million in all. Sources: the open teacher; our own generators in ekido-core (`experiments/recipes/generate_*.py`) rewritten into real-sounding text by the teacher; public sets after checking where they come from (IndicAlign, Aya); later real pilot data with the seller's written consent.
+- Variety on purpose: product category, language and script, length, tone, typos, hard cases (sarcasm, two problems in one message).
+- Quality: two teacher runs must agree on a label, the fact check (nothing invented), no duplicates, sealed tests per job that never go into training.
+- Four behaviours trained and measured: invents nothing, keeps the asked format exactly (one label, valid JSON), answers in the customer's language, leaves personal data out.
+- Grown in rounds (10,000, 50,000, 200,000 rows) and stopped when the scores flatten.
+- The main measure: how few rows a customer needs for a passing model (30, 100, 300 rows per job) with Tasuki against the plain base.
 
 **Step 3: make Tasuki an Ekido base**
 - Fingerprint (commit hash of the weights repo), model card listing every source and licence.
@@ -46,6 +51,16 @@ Ends with: Hinglish and Hindi up clearly on the sealed test and held-out COMI-LI
 
 **Step 4: phone and server**
 - GGUF via `ekido-infra/server/inference/make_gguf.py`; speed and memory on the Nothing phone and on the server.
+
+## Research track (alongside, so the main line still ships)
+Two cheap experiments on Kaggle with Qwen2.5-0.5B (our current base), the same tests as always, each with its own result page.
+
+| | Question | Kaggle time |
+|---|---|---|
+| **A: loops** | Retrofit recurrent depth (a shared middle block run several times, as in arXiv 2608.11233, which did it on Qwen2.5-0.5B): with 1, 2 and 4 loops, how do the 300 sealed reviews and the held-out Hinglish loss move, and how much slower is it? | 5 to 8 hours |
+| **B: tokens** | Add Hindi and Hinglish tokens (continued BPE, new rows started from the mean of their pieces, embeddings trained first): how much shorter and faster, and does quality hold? | 3 to 5 hours |
+
+If A works, Tasuki Stride gets a loop dial: the same weights, 1 loop on a phone, more on a PC or the server. Watched but not built yet: diffusion language models (fast for short answers, but small open models and phone support are rare) and merging adapters (TIES or DARE, not plain addition).
 
 ## Reuse
 - Scoring: `ekido_core.recipes.passes`, `recipe()`; gate tests via `ekido-core/experiments/e1/ask_api.py` (`TASKS`, `rows()`, incl. `reviews-sealed`).
