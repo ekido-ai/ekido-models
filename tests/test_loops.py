@@ -6,9 +6,12 @@ cleanly when torch or transformers is missing.
 """
 from __future__ import annotations
 
+import ast
+import json
 import math
 import random
 import unittest
+from pathlib import Path
 
 from ekido_models import loops
 
@@ -46,6 +49,45 @@ def make_tiny_qwen2(num_layers: int = 4, hidden_size: int = 32, seed: int = 123)
 
 
 class PureLoopTests(unittest.TestCase):
+    def test_notebook_embeds_tested_helpers(self):
+        root = Path(__file__).resolve().parents[1]
+        notebook = json.loads((root / "notebooks/research_a_loops.ipynb").read_text(encoding="utf-8"))
+        sources = [
+            ast.literal_eval(node.value)
+            for cell in notebook["cells"] if cell["cell_type"] == "code"
+            for node in ast.parse("".join(cell["source"])).body
+            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id == "loops_source"
+        ]
+        self.assertEqual(sources, [Path(loops.__file__).read_text(encoding="utf-8")])
+
+    def test_one_loop_override_in_each_phase(self):
+        class Deepest(random.Random):
+            def choice(self, choices):
+                return max(choices)
+
+        # No incidental ones. Include short phases and incomplete groups of ten.
+        for total in (1, 7, 37, 100, 188, 976):
+            rng = Deepest(42)
+            reading = [loops.sample_loops(i, total, rng, one_loop_override=True) for i in range(total)]
+            task = [loops.sample_loops(i, total, rng, (), ((1, 2, 4),), one_loop_override=True)
+                    for i in range(total)]
+            a, b = math.ceil(total / 5), math.ceil(total / 2)
+            for phase, depth in ((reading[:a], 1), (reading[a:b], 2), (reading[b:], 4), (task, 4)):
+                self.assertGreaterEqual(phase.count(1) * 10, len(phase))
+                self.assertEqual(phase, [1 if j % 10 == 0 else depth for j in range(len(phase))])
+            self.assertEqual(loops.sample_loops(0, total, rng, (), ((1, 2, 4),)), 4)
+
+    def test_backprop_mask(self):
+        self.assertEqual(loops.backprop_mask(1, 2), (True,))
+        self.assertEqual(loops.backprop_mask(2, 2), (True, True))
+        self.assertEqual(loops.backprop_mask(4, 2), (False, False, True, True))
+        self.assertEqual(loops.backprop_mask(4, None), (True,) * 4)
+        self.assertEqual(loops.backprop_mask(32, 8), (False,) * 24 + (True,) * 8)
+        for bad in (True, 0, -1, 1.5):
+            with self.assertRaises(ValueError):
+                loops.backprop_mask(4, bad)
+
     def test_default_loop_range(self):
         self.assertEqual(loops.default_loop_range(24), (6, 18))
         self.assertEqual(loops.default_loop_range(4), (1, 3))
@@ -107,6 +149,22 @@ class PureLoopTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_ML, "torch or transformers not installed")
 class TinyQwen2LoopTests(unittest.TestCase):
+    def test_truncation_respects_outer_no_grad(self):
+        model = make_tiny_qwen2()
+        loops.wrap_qwen2_loops(model, start=1, end=3, loops=4, backprop_loops=2)
+        seen = []
+        model.model.layers[1].register_forward_pre_hook(
+            lambda module, args: seen.append(torch.is_grad_enabled())
+        )
+        ids = torch.tensor([[1, 2, 3]])
+        model.train()
+        model(input_ids=ids, use_cache=False)
+        self.assertEqual(seen, [False, False, True, True])
+        seen.clear()
+        with torch.no_grad():
+            model(input_ids=ids, use_cache=False)
+        self.assertEqual(seen, [False] * 4)
+
     def test_k1_matches_original_exactly(self):
         model = make_tiny_qwen2(num_layers=4, hidden_size=32, seed=7)
         input_ids = torch.tensor([[1, 5, 9, 12, 3], [4, 7, 2, 8, 11]])
