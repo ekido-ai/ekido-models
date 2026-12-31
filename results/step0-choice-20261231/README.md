@@ -9,7 +9,7 @@ Every answer in the three result folders was scored again outside Kaggle with `e
 
 Both got the task training of 30 December (the same 1,001 rows and settings), on two T4s, one run each.
 
-| 300 sealed reviews | Our model of 30 Dec | Qwen3.5-2B | Gemma 4 E2B | Bar in docs/PLAN.md |
+| 300 sealed reviews | Our model of 30 Dec | Qwen3.5-2B | Gemma 4 E2B | Bar |
 |---|---:|---:|---:|---|
 | Total | 268 | 282 | 283 | |
 | Hinglish (of 120) | 100 | 109 | 109 | above 100 |

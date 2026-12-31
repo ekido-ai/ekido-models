@@ -6,7 +6,7 @@ The name: Ekido comes from *ekiden*, the Japanese relay race, and the tasuki is 
 
 The first model is **Tasuki Stride** (about 2B). Later ones keep the running theme: Tasuki Sprint for phones, Tasuki Marathon when bigger.
 
-**Status: research.** The plan: [docs/PLAN.md](docs/PLAN.md). No model has been trained here yet. Every result, a failed one too, goes into `results/` with its raw files.
+**Status: research.** No model has been trained here yet. Every result, a failed one too, goes into `results/` with its raw files.
 
 ## Why
 
