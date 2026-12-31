@@ -1,0 +1,247 @@
+{
+  "name": "step1a_extra_local_count",
+  "seed": 20261230,
+  "sources": {
+    "PHINC": {
+      "licence": "cc-by-4.0",
+      "url": "https://huggingface.co/datasets/LingoIITGN/PHINC",
+      "revision": "44b5471df75e508b9d6fcdbcc93df04bb1e84056",
+      "selection": "PHINC.csv: only Sentence (Hinglish). Exclude English_Translation.",
+      "files": [
+        {
+          "url": "https://huggingface.co/datasets/LingoIITGN/PHINC/resolve/44b5471df75e508b9d6fcdbcc93df04bb1e84056/PHINC.csv",
+          "sha256": "325ba383cd6d73e0c3128885e2a79133e612ec03d18c8b55506d0b4b12ec68ed"
+        }
+      ],
+      "counts": {
+        "docs_read": 13738,
+        "dropped_short": 4025,
+        "docs_split": 0,
+        "pieces_from_splits": 0,
+        "dropped_short_pieces": 0,
+        "dropped_script": 0,
+        "dropped_duplicate": 5,
+        "dropped_pii": 5,
+        "pii_hits_by_rule": {
+          "email": 1,
+          "phone": 4,
+          "aadhaar": 0
+        },
+        "dropped_contamination": 1030,
+        "contamination_hits_by_set": {
+          "sealed_300": 0,
+          "older_150": 0,
+          "comi_lingua_test": 1030
+        },
+        "docs_kept": 8673,
+        "chars_kept": 801026
+      }
+    },
+    "HinGE": {
+      "licence": "cc-by-4.0",
+      "url": "https://huggingface.co/datasets/LingoIITGN/HinGE",
+      "revision": "e25a10382d9adb77f3a4f03b721fbd0a43c0de4c",
+      "selection": "HinGE.csv: each item in Human-generated Hinglish. Exclude Hindi, English, WAC, PAC and ratings.",
+      "files": [
+        {
+          "url": "https://huggingface.co/datasets/LingoIITGN/HinGE/resolve/e25a10382d9adb77f3a4f03b721fbd0a43c0de4c/HinGE.csv",
+          "sha256": "dcfaf37ca9d7528e27da7be6b0cfffafb8bbe7825fe4da45077b96236cd9c9c3"
+        }
+      ],
+      "counts": {
+        "docs_read": 4799,
+        "dropped_short": 1257,
+        "docs_split": 0,
+        "pieces_from_splits": 0,
+        "dropped_short_pieces": 0,
+        "dropped_script": 0,
+        "dropped_duplicate": 2,
+        "dropped_pii": 2,
+        "pii_hits_by_rule": {
+          "email": 2,
+          "phone": 0,
+          "aadhaar": 0
+        },
+        "dropped_contamination": 0,
+        "contamination_hits_by_set": {
+          "sealed_300": 0,
+          "older_150": 0,
+          "comi_lingua_test": 0
+        },
+        "docs_kept": 3538,
+        "chars_kept": 404489
+      }
+    },
+    "Dakshina": {
+      "licence": "cc-by-sa-4.0",
+      "url": "https://github.com/google-research-datasets/dakshina",
+      "revision": "v1.0",
+      "selection": "hi/romanized/hi.romanized.rejoined.tsv column 2 only, Wikipedia Hindi romanised by native speakers. Exclude prompts, split and aligned copies, lexicons, native text and other languages.",
+      "files": [
+        {
+          "url": "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar?generation=1590618303711280",
+          "member": "dakshina_dataset_v1.0/hi/romanized/hi.romanized.rejoined.tsv",
+          "offset": 597245440,
+          "size": 3476654,
+          "sha256": "b76ed65680986c8f93552a5946c97f02b1c48a2ed9491fa42cea64f094c12894"
+        }
+      ],
+      "counts": {
+        "docs_read": 10000,
+        "dropped_short": 2330,
+        "docs_split": 0,
+        "pieces_from_splits": 0,
+        "dropped_short_pieces": 0,
+        "dropped_script": 0,
+        "dropped_duplicate": 16,
+        "dropped_pii": 0,
+        "pii_hits_by_rule": {
+          "email": 0,
+          "phone": 0,
+          "aadhaar": 0
+        },
+        "dropped_contamination": 0,
+        "contamination_hits_by_set": {
+          "sealed_300": 0,
+          "older_150": 0,
+          "comi_lingua_test": 0
+        },
+        "docs_kept": 7654,
+        "chars_kept": 964390
+      }
+    },
+    "Hinglish-TOP": {
+      "licence": "apache-2.0",
+      "url": "https://github.com/google-research-datasets/Hinglish-TOP-Dataset",
+      "revision": "fdd3998a6573130659bfa1ce4b1ebe698df2bf3a",
+      "selection": "Dataset/Human Annotated Data/ train.tsv, validation.tsv and test.tsv: cs_query only. Exclude Synthetically Generated Data, English, parses and domains.",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google-research-datasets/Hinglish-TOP-Dataset/fdd3998a6573130659bfa1ce4b1ebe698df2bf3a/Dataset/Human%20Annotated%20Data/train.tsv",
+          "sha256": "8bcf9a01e467a97195631f1ec9983af27ef9a752b6d8f8537764e81814102360"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google-research-datasets/Hinglish-TOP-Dataset/fdd3998a6573130659bfa1ce4b1ebe698df2bf3a/Dataset/Human%20Annotated%20Data/validation.tsv",
+          "sha256": "c713c7fb367713c3a5ed65b727d3d6329dd944f1032e786b06bcaedcf3cdc332"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google-research-datasets/Hinglish-TOP-Dataset/fdd3998a6573130659bfa1ce4b1ebe698df2bf3a/Dataset/Human%20Annotated%20Data/test.tsv",
+          "sha256": "9f7bd4f80b15956143b4188a113981735264944ac825d6231b60cc2444533791"
+        }
+      ],
+      "counts": {
+        "docs_read": 10896,
+        "dropped_short": 7515,
+        "docs_split": 0,
+        "pieces_from_splits": 0,
+        "dropped_short_pieces": 0,
+        "dropped_script": 0,
+        "dropped_duplicate": 42,
+        "dropped_pii": 0,
+        "pii_hits_by_rule": {
+          "email": 0,
+          "phone": 0,
+          "aadhaar": 0
+        },
+        "dropped_contamination": 0,
+        "contamination_hits_by_set": {
+          "sealed_300": 0,
+          "older_150": 0,
+          "comi_lingua_test": 0
+        },
+        "docs_kept": 3339,
+        "chars_kept": 228154
+      }
+    }
+  },
+  "repos": {
+    "comi": {
+      "repo": "LingoIITGN/COMI-LINGUA",
+      "revision": "0214cb358e59e36da60e01d3d59ddd24df897749"
+    },
+    "core": {
+      "repo": "ekido-ai/ekido-core",
+      "revision": "686ce60498caacb5d87e5daf44bf9277ec5241d6"
+    }
+  },
+  "filters": [
+    "length",
+    "script",
+    "exact_dedup",
+    "pii",
+    "contamination"
+  ],
+  "test_sets": {
+    "sealed_300": {
+      "url": "https://raw.githubusercontent.com/ekido-ai/ekido-core/686ce60498caacb5d87e5daf44bf9277ec5241d6/experiments/recipes/review-sentiment-more-hinglish/test2.jsonl",
+      "revision": "686ce60498caacb5d87e5daf44bf9277ec5241d6",
+      "sha256": "d97710c131418baf4369b7ee4aeb14fe748db74d81c289918a533855dbf8d12b",
+      "rows": 300,
+      "unique_normalized": 300,
+      "fewer_than_3_words_len_ge_12": 0,
+      "fewer_than_3_words_len_lt_12": 0
+    },
+    "older_150": {
+      "url": "https://raw.githubusercontent.com/ekido-ai/ekido-core/686ce60498caacb5d87e5daf44bf9277ec5241d6/experiments/results/review-sentiment-1.5b-20261228/reviews/test.jsonl",
+      "revision": "686ce60498caacb5d87e5daf44bf9277ec5241d6",
+      "sha256": "a3cab0419b1a1ef4220dbde0cc90e0cadc42c3ab801f9d6a3c217f7f8d53bf24",
+      "rows": 150,
+      "unique_normalized": 150,
+      "fewer_than_3_words_len_ge_12": 0,
+      "fewer_than_3_words_len_lt_12": 0
+    },
+    "comi_lingua_test": {
+      "files": [
+        {
+          "path": "LID/test/0000.parquet",
+          "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/13947a6c5884735810d46b45cf75849aeeddb8c9/LID/test/0000.parquet",
+          "revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+          "dictionary_entries": 5000
+        },
+        {
+          "path": "MLI/test/0000.parquet",
+          "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/13947a6c5884735810d46b45cf75849aeeddb8c9/MLI/test/0000.parquet",
+          "revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+          "dictionary_entries": 5000
+        },
+        {
+          "path": "MT/test/0000.parquet",
+          "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/13947a6c5884735810d46b45cf75849aeeddb8c9/MT/test/0000.parquet",
+          "revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+          "dictionary_entries": 5000
+        },
+        {
+          "path": "NER/test/0000.parquet",
+          "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/13947a6c5884735810d46b45cf75849aeeddb8c9/NER/test/0000.parquet",
+          "revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+          "dictionary_entries": 4996
+        },
+        {
+          "path": "POS/test/0000.parquet",
+          "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/13947a6c5884735810d46b45cf75849aeeddb8c9/POS/test/0000.parquet",
+          "revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+          "dictionary_entries": 5000
+        },
+        {
+          "path": "TN/test/0000.parquet",
+          "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/13947a6c5884735810d46b45cf75849aeeddb8c9/TN/test/0000.parquet",
+          "revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+          "dictionary_entries": 5000
+        }
+      ],
+      "unique_normalized": 23055,
+      "fewer_than_3_words_len_ge_12": 0,
+      "fewer_than_3_words_len_lt_12": 0,
+      "parquet_revision": "13947a6c5884735810d46b45cf75849aeeddb8c9",
+      "dictionary_entries": 29996
+    }
+  },
+  "existing_hinglish": [],
+  "limits": [
+    "Local CPU count only. No step 1a shards mounted. No training data saved in git.",
+    "Used the pinned review files and the Sentences dictionary pages from the Hugging Face Parquet conversion of COMI-LINGUA. Repeated dictionary entries within a page count once. The normalized set size matches the step 1a run.",
+    "Dakshina SHA256 covers the rejoined Hindi TSV range only."
+  ],
+  "total_docs": 23204,
+  "total_chars": 2398059
+}
