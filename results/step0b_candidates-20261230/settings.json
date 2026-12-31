@@ -1,0 +1,95 @@
+{
+ "pins": [
+  "transformers==5.25.0",
+  "peft==0.22.0",
+  "tokenizers==0.23.3"
+ ],
+ "models": {
+  "qwen": "Qwen/Qwen3.5-2B",
+  "gemma": "google/gemma-4-E2B-it"
+ },
+ "revisions": {
+  "qwen": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "gemma": "4adf15748de9e1a0097b6274cee9c15836c41c37"
+ },
+ "core": "686ce60498caacb5d87e5daf44bf9277ec5241d6",
+ "package": "v0.4.7",
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+ "stages": {
+  "revision-qwen": {
+   "ok": true,
+   "seconds": 0.15704547400000024
+  },
+  "revision-gemma": {
+   "ok": true,
+   "seconds": 0.13685326999998892
+  },
+  "install": {
+   "ok": true,
+   "seconds": 19.126163074000004
+  },
+  "hardware": {
+   "ok": true,
+   "seconds": 0.41556947799998056
+  },
+  "checkout": {
+   "ok": true,
+   "seconds": 1.149339580000003
+  },
+  "install-core": {
+   "ok": true,
+   "seconds": 5.948718082999989
+  },
+  "runtime": {
+   "ok": true,
+   "seconds": 0.5921493729999838
+  },
+  "detect-gpus": {
+   "ok": true,
+   "seconds": 0.03573166999998989
+  },
+  "check-data": {
+   "ok": true,
+   "seconds": 0.012789749000006623
+  },
+  "run-candidates": {
+   "ok": true,
+   "seconds": 931.744189943
+  },
+  "candidate-qwen": {
+   "ok": true,
+   "seconds": 931.7362321270001
+  },
+  "candidate-gemma": {
+   "ok": true,
+   "seconds": 8.997000122690224e-06
+  }
+ },
+ "skipped": {},
+ "max_new_tokens": 4,
+ "temperature": 0,
+ "workers": "bf46fdd571852d23c701d3c9743a871a7ab73139",
+ "eval_sha256": "8012187aed68f5fe45751e8179e122b8c88f1995e94ee1e7f1fecc0e4ef9c60a",
+ "gpus_sha256": "f5329b9120cefe0c24bc5e5aaefc7de23d659e9cd9c424b7e40cb7abdd82cab5",
+ "gpu_count": 2,
+ "gpu_plan": [
+  [
+   [
+    0,
+    "qwen"
+   ],
+   [
+    1,
+    "gemma"
+   ]
+  ]
+ ],
+ "train_rows": 1001,
+ "test_sha256": "d97710c131418baf4369b7ee4aeb14fe748db74d81c289918a533855dbf8d12b",
+ "test_rows": {
+  "300 sealed reviews": 300,
+  "150 reviews of 28 December": 150
+ },
+ "overlap": 0,
+ "seconds": 959.4192801549999
+}

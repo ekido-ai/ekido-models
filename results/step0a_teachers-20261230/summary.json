@@ -1,0 +1,116 @@
+{
+ "gpu_count": 2,
+ "parallel": 4,
+ "ctx_size": 8192,
+ "n_gpu_layers_used": {
+  "qwen-gguf": 999,
+  "gemma-gguf": 999,
+  "26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": 999,
+  "31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": 999
+ },
+ "results": {
+  "qwen": {
+   "ok": true,
+   "seconds": 203.88975954499998,
+   "peak_mib": 3855.779296875
+  },
+  "gemma": {
+   "ok": true,
+   "seconds": 101.62092686800003,
+   "peak_mib": 8838.0947265625
+  },
+  "qwen-gguf": true,
+  "gemma-gguf": true,
+  "26b-0-150": {
+   "right": 147,
+   "rows": 150,
+   "lang": {
+    "english": "48/48",
+    "hindi": "47/48",
+    "hinglish": "52/54"
+   },
+   "tokens_per_second": 22.27692271916769,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "26b-0-300": {
+   "right": 294,
+   "rows": 300,
+   "lang": {
+    "english": "90/90",
+    "hindi": "88/90",
+    "hinglish": "116/120"
+   },
+   "tokens_per_second": 20.22567128550348,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "26b-6-150": {
+   "right": 148,
+   "rows": 150,
+   "lang": {
+    "english": "48/48",
+    "hindi": "47/48",
+    "hinglish": "53/54"
+   },
+   "tokens_per_second": 9.276391962712733,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "26b-6-300": {
+   "right": 298,
+   "rows": 300,
+   "lang": {
+    "english": "90/90",
+    "hindi": "89/90",
+    "hinglish": "119/120"
+   },
+   "tokens_per_second": 9.471831824466667,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "31b-0-150": {
+   "right": 146,
+   "rows": 150,
+   "lang": {
+    "english": "48/48",
+    "hindi": "45/48",
+    "hinglish": "53/54"
+   },
+   "tokens_per_second": 5.531259997007449,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "31b-0-300": {
+   "right": 299,
+   "rows": 300,
+   "lang": {
+    "english": "90/90",
+    "hindi": "90/90",
+    "hinglish": "119/120"
+   },
+   "tokens_per_second": 5.314891496428277,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "31b-6-150": {
+   "right": 147,
+   "rows": 150,
+   "lang": {
+    "english": "48/48",
+    "hindi": "45/48",
+    "hinglish": "54/54"
+   },
+   "tokens_per_second": 1.9470301943334896,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  },
+  "31b-6-300": {
+   "right": 299,
+   "rows": 300,
+   "lang": {
+    "english": "90/90",
+    "hindi": "90/90",
+    "hinglish": "119/120"
+   },
+   "tokens_per_second": 1.9566251925909206,
+   "build": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+  }
+ },
+ "skipped": {},
+ "failed": [],
+ "seconds": 3776.886219741
+}

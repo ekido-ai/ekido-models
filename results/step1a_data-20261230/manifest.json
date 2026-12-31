@@ -1,0 +1,765 @@
+{
+ "name": "step1a_data",
+ "seed": 20261230,
+ "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+ "targets_chars": {
+  "hindi_deva": 180000000,
+  "hindi_latn": 90000000,
+  "hinglish": 45000000,
+  "english": 135000000
+ },
+ "parts_order": [
+  "hinglish",
+  "hindi_deva",
+  "hindi_latn",
+  "english"
+ ],
+ "filters": {
+  "order": [
+   "streaming_read",
+   "length",
+   "script",
+   "exact_dedup_all_parts",
+   "pii",
+   "contamination"
+  ],
+  "min_chars": 50,
+  "max_chars": 20000,
+  "script_rules": {
+   "hindi_deva": "Devanagari letters >= 70% of all letters",
+   "hindi_latn": "Devanagari letters < 5% and Latin letters >= 70% of all letters",
+   "english": "Latin letters >= 80% of all letters",
+   "hinglish": "At least one letter and (Devanagari + Latin) >= 50% of all letters"
+  },
+  "pii_rules": [
+   "email",
+   "indian_phone (+91 or 10 digits starting 6-9)",
+   "aadhaar_like_12_digits"
+  ],
+  "contamination_sets": [
+   "sealed_300",
+   "older_150",
+   "comi_lingua_test"
+  ]
+ },
+ "repos": {
+  "sangraha": {
+   "repo": "ai4bharat/sangraha",
+   "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8"
+  },
+  "comi": {
+   "repo": "LingoIITGN/COMI-LINGUA",
+   "revision": "0214cb358e59e36da60e01d3d59ddd24df897749"
+  },
+  "fineweb": {
+   "repo": "HuggingFaceFW/fineweb",
+   "revision": "9bb295ddab0e05d785b879661af7260fed5140fc"
+  },
+  "core": {
+   "repo": "ekido-ai/ekido-core",
+   "revision": "686ce60498caacb5d87e5daf44bf9277ec5241d6"
+  }
+ },
+ "stages": {
+  "packages": {
+   "ok": true,
+   "seconds": 0.06
+  },
+  "discover-files": {
+   "ok": true,
+   "seconds": 0.39
+  },
+  "load-contamination-tests": {
+   "ok": true,
+   "seconds": 11.07
+  },
+  "part-hinglish": {
+   "ok": true,
+   "seconds": 45.39
+  },
+  "part-hindi_deva": {
+   "ok": true,
+   "seconds": 3923.17
+  },
+  "part-hindi_latn": {
+   "ok": true,
+   "seconds": 247.71
+  },
+  "part-english": {
+   "ok": true,
+   "seconds": 157.15
+  }
+ },
+ "test_sets": {
+  "sealed_300": {
+   "url": "https://raw.githubusercontent.com/ekido-ai/ekido-core/686ce60498caacb5d87e5daf44bf9277ec5241d6/experiments/recipes/review-sentiment-more-hinglish/test2.jsonl",
+   "revision": "686ce60498caacb5d87e5daf44bf9277ec5241d6",
+   "sha256": "d97710c131418baf4369b7ee4aeb14fe748db74d81c289918a533855dbf8d12b",
+   "rows": 300,
+   "unique_normalized": 300,
+   "fewer_than_3_words_len_ge_12": 0,
+   "fewer_than_3_words_len_lt_12": 0
+  },
+  "older_150": {
+   "url": "https://raw.githubusercontent.com/ekido-ai/ekido-core/686ce60498caacb5d87e5daf44bf9277ec5241d6/experiments/results/review-sentiment-1.5b-20261228/reviews/test.jsonl",
+   "revision": "686ce60498caacb5d87e5daf44bf9277ec5241d6",
+   "sha256": "a3cab0419b1a1ef4220dbde0cc90e0cadc42c3ab801f9d6a3c217f7f8d53bf24",
+   "rows": 150,
+   "unique_normalized": 150,
+   "fewer_than_3_words_len_ge_12": 0,
+   "fewer_than_3_words_len_lt_12": 0
+  },
+  "comi_lingua_test": {
+   "files": [
+    {
+     "path": "LID_test.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/LID_test.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows": 5000
+    },
+    {
+     "path": "MLI_test.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/MLI_test.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows": 5000
+    },
+    {
+     "path": "MT_test.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/MT_test.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows": 5000
+    },
+    {
+     "path": "NER_test.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/NER_test.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows": 5000
+    },
+    {
+     "path": "POS_test.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/POS_test.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows": 5000
+    },
+    {
+     "path": "TN_test.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/TN_test.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows": 5000
+    }
+   ],
+   "total_rows": 30000,
+   "unique_normalized": 23055,
+   "fewer_than_3_words_len_ge_12": 0,
+   "fewer_than_3_words_len_lt_12": 0
+  }
+ },
+ "parts": {
+  "hinglish": {
+   "source": "LingoIITGN/COMI-LINGUA (Sentences column only)",
+   "licence": "cc-by-4.0",
+   "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA",
+   "repo": "LingoIITGN/COMI-LINGUA",
+   "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+   "note": "Only the original Sentences column of *_train.csv is read. Translation (MT) and normalisation (TN) columns are never read because they started from Llama 3.3 and GPT-OSS outputs.",
+   "target_chars": 45000000,
+   "docs_read": 151463,
+   "dropped_short": 6276,
+   "docs_split": 0,
+   "pieces_from_splits": 0,
+   "dropped_short_pieces": 0,
+   "dropped_script": 0,
+   "dropped_duplicate": 75952,
+   "dropped_pii": 17,
+   "pii_hits_by_rule": {
+    "email": 3,
+    "phone": 15,
+    "aadhaar": 1
+   },
+   "dropped_contamination": 15273,
+   "contamination_hits_by_set": {
+    "sealed_300": 0,
+    "older_150": 0,
+    "comi_lingua_test": 15273
+   },
+   "docs_kept": 53945,
+   "chars_kept": 5690365,
+   "shortfall_chars": 39309635,
+   "files_read": [
+    {
+     "path": "LID_train.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/LID_train.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows_read": 30487,
+     "chars_kept": 1756695,
+     "columns_read": [
+      "Sentences"
+     ]
+    },
+    {
+     "path": "NER_train.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/NER_train.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows_read": 19913,
+     "chars_kept": 1193119,
+     "columns_read": [
+      "Sentences"
+     ]
+    },
+    {
+     "path": "MT_train.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/MT_train.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows_read": 24692,
+     "chars_kept": 394102,
+     "columns_read": [
+      "Sentences"
+     ]
+    },
+    {
+     "path": "MLI_train.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/MLI_train.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows_read": 26225,
+     "chars_kept": 188,
+     "columns_read": [
+      "Sentences"
+     ]
+    },
+    {
+     "path": "POS_train.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/POS_train.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows_read": 25599,
+     "chars_kept": 141107,
+     "columns_read": [
+      "Sentences"
+     ]
+    },
+    {
+     "path": "TN_train.csv",
+     "url": "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA/resolve/0214cb358e59e36da60e01d3d59ddd24df897749/TN_train.csv",
+     "revision": "0214cb358e59e36da60e01d3d59ddd24df897749",
+     "rows_read": 24547,
+     "chars_kept": 2205154,
+     "columns_read": [
+      "Sentences"
+     ]
+    }
+   ],
+   "file_errors": [],
+   "shard_count": 1
+  },
+  "hindi_deva": {
+   "source": "ai4bharat/sangraha (verified/hin)",
+   "licence": "cc-by-4.0",
+   "url": "https://huggingface.co/datasets/ai4bharat/sangraha",
+   "repo": "ai4bharat/sangraha",
+   "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+   "target_chars": 180000000,
+   "docs_read": 86200,
+   "dropped_short": 2,
+   "docs_split": 385,
+   "pieces_from_splits": 966,
+   "dropped_short_pieces": 0,
+   "dropped_script": 1942,
+   "dropped_duplicate": 1514,
+   "dropped_pii": 207,
+   "pii_hits_by_rule": {
+    "email": 41,
+    "phone": 161,
+    "aadhaar": 14
+   },
+   "dropped_contamination": 35,
+   "contamination_hits_by_set": {
+    "sealed_300": 5,
+    "older_150": 0,
+    "comi_lingua_test": 30
+   },
+   "docs_kept": 83081,
+   "chars_kept": 180000469,
+   "shortfall_chars": 0,
+   "files_read": [
+    {
+     "path": "verified/hin/data-30.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-30.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 369203668,
+     "http_requests": 2,
+     "docs_read": 6929,
+     "chars_kept": 15000597
+    },
+    {
+     "path": "verified/hin/data-29.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-29.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 365905040,
+     "http_requests": 2,
+     "docs_read": 7240,
+     "chars_kept": 15000469
+    },
+    {
+     "path": "verified/hin/data-59.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-59.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 367147598,
+     "http_requests": 2,
+     "docs_read": 6990,
+     "chars_kept": 15004303
+    },
+    {
+     "path": "verified/hin/data-16.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-16.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 367720034,
+     "http_requests": 2,
+     "docs_read": 7006,
+     "chars_kept": 15003580
+    },
+    {
+     "path": "verified/hin/data-84.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-84.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 374071100,
+     "http_requests": 2,
+     "docs_read": 7332,
+     "chars_kept": 15000489
+    },
+    {
+     "path": "verified/hin/data-86.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-86.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 370080029,
+     "http_requests": 2,
+     "docs_read": 7240,
+     "chars_kept": 15000084
+    },
+    {
+     "path": "verified/hin/data-45.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-45.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 369501869,
+     "http_requests": 2,
+     "docs_read": 7063,
+     "chars_kept": 15006334
+    },
+    {
+     "path": "verified/hin/data-26.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-26.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 367962541,
+     "http_requests": 2,
+     "docs_read": 7319,
+     "chars_kept": 15004036
+    },
+    {
+     "path": "verified/hin/data-52.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-52.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 367415523,
+     "http_requests": 2,
+     "docs_read": 7371,
+     "chars_kept": 15011427
+    },
+    {
+     "path": "verified/hin/data-7.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-7.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 368020306,
+     "http_requests": 2,
+     "docs_read": 7171,
+     "chars_kept": 15000538
+    },
+    {
+     "path": "verified/hin/data-40.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-40.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 365093868,
+     "http_requests": 2,
+     "docs_read": 7179,
+     "chars_kept": 15001704
+    },
+    {
+     "path": "verified/hin/data-2.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-2.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 1,
+     "bytes_read_http": 361905495,
+     "http_requests": 2,
+     "docs_read": 7360,
+     "chars_kept": 14966908
+    }
+   ],
+   "file_errors": [
+    {
+     "path": "verified/hin/data-87.parquet",
+     "error": "Range fetch failed for https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-87.parquet [7706615-372176437]: ('Connection broken: IncompleteRead(254115476 bytes read, 110354347 more expected)', IncompleteRead(254115476 bytes read, 110354347 more expected))"
+    }
+   ],
+   "shard_count": 1
+  },
+  "hindi_latn": {
+   "source": "ai4bharat/sangraha (synthetic/hin_Latn)",
+   "licence": "cc-by-4.0",
+   "url": "https://huggingface.co/datasets/ai4bharat/sangraha",
+   "repo": "ai4bharat/sangraha",
+   "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+   "target_chars": 90000000,
+   "docs_read": 21634,
+   "dropped_short": 1030,
+   "docs_split": 798,
+   "pieces_from_splits": 2173,
+   "dropped_short_pieces": 0,
+   "dropped_script": 3,
+   "dropped_duplicate": 6,
+   "dropped_pii": 34,
+   "pii_hits_by_rule": {
+    "email": 4,
+    "phone": 5,
+    "aadhaar": 25
+   },
+   "dropped_contamination": 0,
+   "contamination_hits_by_set": {
+    "sealed_300": 0,
+    "older_150": 0,
+    "comi_lingua_test": 0
+   },
+   "docs_kept": 21936,
+   "chars_kept": 90003933,
+   "shortfall_chars": 0,
+   "files_read": [
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0057_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0057_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 2,
+     "num_row_groups": 91,
+     "bytes_read_http": 6654655,
+     "http_requests": 4,
+     "docs_read": 1781,
+     "chars_kept": 9032159
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0027_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0027_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 4,
+     "num_row_groups": 91,
+     "bytes_read_http": 6405618,
+     "http_requests": 6,
+     "docs_read": 2591,
+     "chars_kept": 9000204
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0020_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0020_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 3,
+     "num_row_groups": 91,
+     "bytes_read_http": 6154799,
+     "http_requests": 5,
+     "docs_read": 2481,
+     "chars_kept": 9005995
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0017_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0017_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 3,
+     "num_row_groups": 91,
+     "bytes_read_http": 5943626,
+     "http_requests": 5,
+     "docs_read": 2649,
+     "chars_kept": 9009555
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0019_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0019_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 3,
+     "num_row_groups": 91,
+     "bytes_read_http": 6305432,
+     "http_requests": 5,
+     "docs_read": 2444,
+     "chars_kept": 9000777
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0021_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0021_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 3,
+     "num_row_groups": 91,
+     "bytes_read_http": 6012755,
+     "http_requests": 5,
+     "docs_read": 2637,
+     "chars_kept": 9036051
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0058_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0058_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 1,
+     "num_row_groups": 91,
+     "bytes_read_http": 7680788,
+     "http_requests": 3,
+     "docs_read": 525,
+     "chars_kept": 9136887
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0063_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0063_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 2,
+     "num_row_groups": 91,
+     "bytes_read_http": 6196867,
+     "http_requests": 4,
+     "docs_read": 1569,
+     "chars_kept": 9001964
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0043_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0043_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 3,
+     "num_row_groups": 91,
+     "bytes_read_http": 6174071,
+     "http_requests": 5,
+     "docs_read": 2596,
+     "chars_kept": 9012122
+    },
+    {
+     "path": "synthetic/hin_Latn/wiki_hin_Latn_0036_of_0063.parquet",
+     "url": "https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/synthetic/hin_Latn/wiki_hin_Latn_0036_of_0063.parquet",
+     "revision": "8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8",
+     "row_groups_read": 3,
+     "num_row_groups": 91,
+     "bytes_read_http": 6537937,
+     "http_requests": 5,
+     "docs_read": 2361,
+     "chars_kept": 8768219
+    }
+   ],
+   "file_errors": [],
+   "shard_count": 1
+  },
+  "english": {
+   "source": "HuggingFaceFW/fineweb (sample/10BT)",
+   "licence": "odc-by",
+   "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "terms_note": "ODC-By v1.0; also subject to CommonCrawl Terms of Use (https://commoncrawl.org/terms-of-use).",
+   "repo": "HuggingFaceFW/fineweb",
+   "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+   "target_chars": 135000000,
+   "docs_read": 46431,
+   "dropped_short": 0,
+   "docs_split": 513,
+   "pieces_from_splits": 1292,
+   "dropped_short_pieces": 1,
+   "dropped_script": 4,
+   "dropped_duplicate": 0,
+   "dropped_pii": 1910,
+   "pii_hits_by_rule": {
+    "email": 1798,
+    "phone": 49,
+    "aadhaar": 90
+   },
+   "dropped_contamination": 0,
+   "contamination_hits_by_set": {
+    "sealed_300": 0,
+    "older_150": 0,
+    "comi_lingua_test": 0
+   },
+   "docs_kept": 45295,
+   "chars_kept": 135005323,
+   "shortfall_chars": 0,
+   "files_read": [
+    {
+     "path": "sample/10BT/010_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/010_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1036,
+     "bytes_read_http": 13688770,
+     "http_requests": 7,
+     "docs_read": 4639,
+     "chars_kept": 13502332
+    },
+    {
+     "path": "sample/10BT/009_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/009_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1039,
+     "bytes_read_http": 13990842,
+     "http_requests": 7,
+     "docs_read": 4492,
+     "chars_kept": 13501844
+    },
+    {
+     "path": "sample/10BT/001_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/001_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1047,
+     "bytes_read_http": 13325635,
+     "http_requests": 7,
+     "docs_read": 4855,
+     "chars_kept": 13500150
+    },
+    {
+     "path": "sample/10BT/004_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/004_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1041,
+     "bytes_read_http": 13359404,
+     "http_requests": 7,
+     "docs_read": 4718,
+     "chars_kept": 13516333
+    },
+    {
+     "path": "sample/10BT/012_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/012_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1035,
+     "bytes_read_http": 13531281,
+     "http_requests": 7,
+     "docs_read": 4647,
+     "chars_kept": 13510636
+    },
+    {
+     "path": "sample/10BT/013_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/013_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1047,
+     "bytes_read_http": 13714617,
+     "http_requests": 7,
+     "docs_read": 4499,
+     "chars_kept": 13503034
+    },
+    {
+     "path": "sample/10BT/007_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/007_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1044,
+     "bytes_read_http": 13862021,
+     "http_requests": 7,
+     "docs_read": 4477,
+     "chars_kept": 13501768
+    },
+    {
+     "path": "sample/10BT/005_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/005_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1047,
+     "bytes_read_http": 13737931,
+     "http_requests": 7,
+     "docs_read": 4605,
+     "chars_kept": 13500356
+    },
+    {
+     "path": "sample/10BT/002_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/002_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 1047,
+     "bytes_read_http": 13213325,
+     "http_requests": 7,
+     "docs_read": 4817,
+     "chars_kept": 13500226
+    },
+    {
+     "path": "sample/10BT/014_00000.parquet",
+     "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/9bb295ddab0e05d785b879661af7260fed5140fc/sample/10BT/014_00000.parquet",
+     "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+     "row_groups_read": 5,
+     "num_row_groups": 282,
+     "bytes_read_http": 10646145,
+     "http_requests": 7,
+     "docs_read": 4682,
+     "chars_kept": 13468644
+    }
+   ],
+   "file_errors": [],
+   "shard_count": 1
+  }
+ },
+ "shards": [
+  {
+   "file": "hinglish_0000.jsonl.gz",
+   "part": "hinglish",
+   "docs": 53945,
+   "chars": 5690365,
+   "bytes": 3430273,
+   "sha256": "66fb177fe803b498b445325f7974829ce1c136f0a8f6572de88ec7891c397aaf"
+  },
+  {
+   "file": "hindi_deva_0000.jsonl.gz",
+   "part": "hindi_deva",
+   "docs": 83081,
+   "chars": 180000469,
+   "bytes": 99412309,
+   "sha256": "cba3614fb1a2b54616d420b9948542c5a090d4566265e6db41a117fa8c94eebb"
+  },
+  {
+   "file": "hindi_latn_0000.jsonl.gz",
+   "part": "hindi_latn",
+   "docs": 21936,
+   "chars": 90003933,
+   "bytes": 29910963,
+   "sha256": "dbd15d1fb83e41c16f57f67a24e57bbbe82a074dce4ed5b5c173d96ca444f631"
+  },
+  {
+   "file": "english_0000.jsonl.gz",
+   "part": "english",
+   "docs": 45295,
+   "chars": 135005323,
+   "bytes": 54373006,
+   "sha256": "1591324a1a8dd2bf34dccb33155f58b2742dcc0837841571dc7d60fe2c1d459f"
+  }
+ ],
+ "pyarrow": "23.0.1",
+ "requests": "2.34.2",
+ "discovered_files": {
+  "hindi_deva": 100,
+  "hindi_latn": 64,
+  "english": 15,
+  "comi_train": 6,
+  "comi_test": 6
+ },
+ "unique_normalized_hashes_seen": 221733,
+ "total_docs": 204257,
+ "total_chars": 410700090,
+ "total_shard_bytes": 187126551,
+ "total_shards": 4,
+ "failed_stages": [],
+ "seconds": 4385.18
+}

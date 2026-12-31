@@ -1,0 +1,76 @@
+[{"stream_name":"stderr","time":7.520762389,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.520821125,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.520827113,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.5208306910000005,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.086868216,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.086915082,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.08691966,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.086928992,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.217886857,"data":"revision-qwen\n"}
+,{"stream_name":"stdout","time":9.554889172,"data":"revision-gemma\n"}
+,{"stream_name":"stdout","time":9.851582948,"data":"install\n"}
+,{"stream_name":"stdout","time":28.674955547,"data":"hardware\n"}
+,{"stream_name":"stdout","time":29.091669413,"data":"checkout\n"}
+,{"stream_name":"stdout","time":30.544388001,"data":"install-core\n"}
+,{"stream_name":"stdout","time":36.810404917,"data":"detect-gpus\n"}
+,{"stream_name":"stdout","time":36.851503538,"data":"Detected GPUs: 2 plan: [[(0, 'qwen'), (1, 'gemma')]]\n"}
+,{"stream_name":"stdout","time":36.852345838,"data":"check-data\n"}
+,{"stream_name":"stdout","time":36.908056787,"data":"text-qwen\n"}
+,{"stream_name":"stdout","time":244.709070082,"data":"text-gemma\n"}
+,{"stream_name":"stdout","time":348.303816161,"data":"cuda\n"}
+,{"stream_name":"stdout","time":348.321533995,"data":"build-pin\n"}
+,{"stream_name":"stdout","time":2470.381374132,"data":"qwen-gguf\n"}
+,{"stream_name":"stdout","time":2481.193354937,"data":"qwen-gguf: started with --n-gpu-layers 999\n"}
+,{"stream_name":"stdout","time":2481.393200822,"data":"qwen-gguf loaded\n"}
+,{"stream_name":"stdout","time":2481.800708842,"data":"gemma-gguf\n"}
+,{"stream_name":"stdout","time":2502.296162335,"data":"gemma-gguf: started with --n-gpu-layers 999\n"}
+,{"stream_name":"stdout","time":2502.493824293,"data":"gemma-gguf loaded\n"}
+,{"stream_name":"stdout","time":2503.249644566,"data":"teacher-26b\n"}
+,{"stream_name":"stdout","time":2689.987822968,"data":"load-26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28\n"}
+,{"stream_name":"stdout","time":2736.485870062,"data":"26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28: started with --n-gpu-layers 999\n"}
+,{"stream_name":"stdout","time":2736.486738624,"data":"score-26b\n"}
+,{"stream_name":"stdout","time":2736.503067948,"data":"26b-0-300\n"}
+,{"stream_name":"stdout","time":2766.174502138,"data":"26b-0-300 294 {'english': '90/90', 'hindi': '88/90', 'hinglish': '116/120'} 20.23 tokens/s\n"}
+,{"stream_name":"stdout","time":2766.174631776,"data":"26b-0-150\n"}
+,{"stream_name":"stdout","time":2779.651327314,"data":"26b-0-150 147 {'english': '48/48', 'hindi': '47/48', 'hinglish': '52/54'} 22.28 tokens/s\n"}
+,{"stream_name":"stdout","time":2779.651359181,"data":"26b-6-300\n"}
+,{"stream_name":"stdout","time":2843.001742118,"data":"26b-6-300 298 {'english': '90/90', 'hindi': '89/90', 'hinglish': '119/120'} 9.47 tokens/s\n"}
+,{"stream_name":"stdout","time":2843.001778043,"data":"26b-6-150\n"}
+,{"stream_name":"stdout","time":2875.544117085,"data":"26b-6-150 148 {'english': '48/48', 'hindi': '47/48', 'hinglish': '53/54'} 9.28 tokens/s\n"}
+,{"stream_name":"stdout","time":2877.77928519,"data":"teacher-31b\n"}
+,{"stream_name":"stdout","time":3064.598510569,"data":"load-31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28\n"}
+,{"stream_name":"stdout","time":3155.679060517,"data":"31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28: started with --n-gpu-layers 999\n"}
+,{"stream_name":"stdout","time":3155.680272062,"data":"score-31b\n"}
+,{"stream_name":"stdout","time":3155.693590862,"data":"31b-0-300\n"}
+,{"stream_name":"stdout","time":3268.591787569,"data":"31b-0-300 299 {'english': '90/90', 'hindi': '90/90', 'hinglish': '119/120'} 5.31 tokens/s\n"}
+,{"stream_name":"stdout","time":3268.592393158,"data":"31b-0-150\n"}
+,{"stream_name":"stdout","time":3322.898410291,"data":"31b-0-150 146 {'english': '48/48', 'hindi': '45/48', 'hinglish': '53/54'} 5.53 tokens/s\n"}
+,{"stream_name":"stdout","time":3322.898444481,"data":"31b-6-300\n"}
+,{"stream_name":"stdout","time":3629.556085663,"data":"31b-6-300 299 {'english': '90/90', 'hindi': '90/90', 'hinglish': '119/120'} 1.96 tokens/s\n"}
+,{"stream_name":"stdout","time":3629.556382595,"data":"31b-6-150\n"}
+,{"stream_name":"stdout","time":3783.840455352,"data":"31b-6-150 147 {'english': '48/48', 'hindi': '45/48', 'hinglish': '54/54'} 1.95 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.10303352,"data":"qwen ok  \n"}
+,{"stream_name":"stdout","time":3786.103068398,"data":"gemma ok  \n"}
+,{"stream_name":"stdout","time":3786.103072481,"data":"qwen-gguf loaded\n"}
+,{"stream_name":"stdout","time":3786.103075483,"data":"gemma-gguf loaded\n"}
+,{"stream_name":"stdout","time":3786.103078447,"data":"26b-0-150 147/150 22.28 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103081479,"data":"26b-0-300 294/300 20.23 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103084404,"data":"26b-6-150 148/150 9.28 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103087191,"data":"26b-6-300 298/300 9.47 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103089956,"data":"31b-0-150 146/150 5.53 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103092938,"data":"31b-0-300 299/300 5.31 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103095723,"data":"31b-6-150 147/150 1.95 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103098561,"data":"31b-6-300 299/300 1.96 tokens/s\n"}
+,{"stream_name":"stdout","time":3786.103101403,"data":"GPUs: 2 | parallel: 4 | ctx_size: 8192\n"}
+,{"stream_name":"stdout","time":3786.103104271,"data":"n-gpu-layers used: {'qwen-gguf': 999, 'gemma-gguf': 999, '26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28': 999, '31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28': 999}\n"}
+,{"stream_name":"stdout","time":3786.103107288,"data":"Failed stages: none\n"}
+,{"stream_name":"stdout","time":3786.103110073,"data":"1.05 hours. Results in /kaggle/working/results/step0a_teachers\n"}
+,{"stream_name":"stderr","time":3790.527006006,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3790.527049753,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3790.771381027,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3790.771403062,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3792.17072999,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3792.251667106,"data":"[NbConvertApp] Writing 48068 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3794.784297918,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3795.662191643,"data":"[NbConvertApp] Writing 408883 bytes to __results__.html\n"}
+]

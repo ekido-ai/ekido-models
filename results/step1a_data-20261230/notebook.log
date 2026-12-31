@@ -1,0 +1,111 @@
+[{"stream_name":"stderr","time":11.330868259,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.330929248,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.330934974,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.330938342,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.182252726,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.182297761,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.182302579,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.182305466,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.760251125,"data":"Output folder: /kaggle/working/results/step1a_data\n"}
+,{"stream_name":"stdout","time":13.760282087,"data":"Seed: 20261230 Total target chars: 450000000\n"}
+,{"stream_name":"stdout","time":13.781531087,"data":"=== packages ===\n"}
+,{"stream_name":"stdout","time":13.843950651,"data":"pyarrow: 23.0.1 requests: 2.34.2\n"}
+,{"stream_name":"stdout","time":13.843990703,"data":"=== discover-files ===\n"}
+,{"stream_name":"stdout","time":14.239813736,"data":"Files discovered: {'hindi_deva': 100, 'hindi_latn': 64, 'english': 15, 'comi_train': 6, 'comi_test': 6}\n"}
+,{"stream_name":"stdout","time":14.239851057,"data":"COMI train: ['LID_train.csv', 'MLI_train.csv', 'MT_train.csv', 'NER_train.csv', 'POS_train.csv', 'TN_train.csv']\n"}
+,{"stream_name":"stdout","time":14.239857546,"data":"COMI test:  ['LID_test.csv', 'MLI_test.csv', 'MT_test.csv', 'NER_test.csv', 'POS_test.csv', 'TN_test.csv']\n"}
+,{"stream_name":"stdout","time":14.279481166,"data":"=== load-contamination-tests ===\n"}
+,{"stream_name":"stdout","time":15.608340243,"data":"  loaded test file LID_test.csv: 5000 rows\n"}
+,{"stream_name":"stdout","time":15.841093595,"data":"  loaded test file MLI_test.csv: 5000 rows\n"}
+,{"stream_name":"stdout","time":16.401491464,"data":"  loaded test file MT_test.csv: 5000 rows\n"}
+,{"stream_name":"stdout","time":18.095264065,"data":"  loaded test file NER_test.csv: 5000 rows\n"}
+,{"stream_name":"stdout","time":24.320203934,"data":"  loaded test file POS_test.csv: 5000 rows\n"}
+,{"stream_name":"stdout","time":24.57878726,"data":"  loaded test file TN_test.csv: 5000 rows\n"}
+,{"stream_name":"stdout","time":25.355273372,"data":"Contamination index ready: {\n"}
+,{"stream_name":"stdout","time":25.35530701,"data":"  \"sealed_300\": {\n"}
+,{"stream_name":"stdout","time":25.355312697,"data":"    \"unique_normalized\": 300,\n"}
+,{"stream_name":"stdout","time":25.355317782,"data":"    \"fewer_than_3_words_len_ge_12\": 0,\n"}
+,{"stream_name":"stdout","time":25.355322306,"data":"    \"fewer_than_3_words_len_lt_12\": 0\n"}
+,{"stream_name":"stdout","time":25.355326922,"data":"  },\n"}
+,{"stream_name":"stdout","time":25.355331467,"data":"  \"older_150\": {\n"}
+,{"stream_name":"stdout","time":25.355335465,"data":"    \"unique_normalized\": 150,\n"}
+,{"stream_name":"stdout","time":25.355339718,"data":"    \"fewer_than_3_words_len_ge_12\": 0,\n"}
+,{"stream_name":"stdout","time":25.355344199,"data":"    \"fewer_than_3_words_len_lt_12\": 0\n"}
+,{"stream_name":"stdout","time":25.355348792,"data":"  },\n"}
+,{"stream_name":"stdout","time":25.355353031,"data":"  \"comi_lingua_test\": {\n"}
+,{"stream_name":"stdout","time":25.355376305,"data":"    \"unique_normalized\": 23055,\n"}
+,{"stream_name":"stdout","time":25.355381219,"data":"    \"fewer_than_3_words_len_ge_12\": 0,\n"}
+,{"stream_name":"stdout","time":25.355385491,"data":"    \"fewer_than_3_words_len_lt_12\": 0\n"}
+,{"stream_name":"stdout","time":25.35538953,"data":"  }\n"}
+,{"stream_name":"stdout","time":25.3553976,"data":"}\n"}
+,{"stream_name":"stdout","time":25.461266275,"data":"=== part-hinglish ===\n"}
+,{"stream_name":"stdout","time":31.434300316,"data":"  [hinglish] LID_train.csv: 30,487 rows read, 1,756,695 chars kept (total 1,756,695)\n"}
+,{"stream_name":"stdout","time":35.231978257,"data":"  [hinglish] NER_train.csv: 19,913 rows read, 1,193,119 chars kept (total 2,949,814)\n"}
+,{"stream_name":"stdout","time":38.193714048,"data":"  [hinglish] MT_train.csv: 24,692 rows read, 394,102 chars kept (total 3,343,916)\n"}
+,{"stream_name":"stdout","time":39.250286063,"data":"  [hinglish] MLI_train.csv: 26,225 rows read, 188 chars kept (total 3,344,104)\n"}
+,{"stream_name":"stdout","time":55.075987554,"data":"  [hinglish] POS_train.csv: 25,599 rows read, 141,107 chars kept (total 3,485,211)\n"}
+,{"stream_name":"stdout","time":70.841741775,"data":"  [hinglish] TN_train.csv: 24,547 rows read, 2,205,154 chars kept (total 5,690,365)\n"}
+,{"stream_name":"stdout","time":70.854734393,"data":"  wrote hinglish_0000.jsonl.gz: 53945 docs, 5,690,365 chars, 3.3 MiB\n"}
+,{"stream_name":"stdout","time":70.857722147,"data":"=== part-hindi_deva ===\n"}
+,{"stream_name":"stdout","time":392.665952937,"data":"  [hindi_deva] verified/hin/data-30.parquet: kept 15,000,597 chars (15,000,597/180,000,000), HTTP 352.1 MiB\n"}
+,{"stream_name":"stdout","time":596.031008377,"data":"  [hindi_deva] verified/hin/data-29.parquet: kept 15,000,469 chars (30,001,066/180,000,000), HTTP 349.0 MiB\n"}
+,{"stream_name":"stdout","time":727.833549011,"data":"  [hindi_deva] verified/hin/data-59.parquet: kept 15,004,303 chars (45,005,369/180,000,000), HTTP 350.1 MiB\n"}
+,{"stream_name":"stdout","time":1275.876464414,"data":"  [hindi_deva] verified/hin/data-16.parquet: kept 15,003,580 chars (60,008,949/180,000,000), HTTP 350.7 MiB\n"}
+,{"stream_name":"stdout","time":1433.836358372,"data":"  [hindi_deva] verified/hin/data-84.parquet: kept 15,000,489 chars (75,009,438/180,000,000), HTTP 356.7 MiB\n"}
+,{"stream_name":"stdout","time":1585.339731888,"data":"  [hindi_deva] verified/hin/data-86.parquet: kept 15,000,084 chars (90,009,522/180,000,000), HTTP 352.9 MiB\n"}
+,{"stream_name":"stdout","time":1797.740884486,"data":"  [hindi_deva] ERROR on verified/hin/data-87.parquet: Range fetch failed for https://huggingface.co/datasets/ai4bharat/sangraha/resolve/8b813c3f62d37b2fa174d68c31e8b35ae2fe85e8/verified/hin/data-87.parquet [7706615-372176437]: ('Connection broken: IncompleteRead(254115476 bytes read, 110354347 more expected)', IncompleteRead(254115476 bytes read, 110354347 more expected))\n"}
+,{"stream_name":"stdout","time":2010.204441187,"data":"  [hindi_deva] verified/hin/data-45.parquet: kept 15,006,334 chars (105,015,856/180,000,000), HTTP 352.4 MiB\n"}
+,{"stream_name":"stdout","time":2181.428153915,"data":"  [hindi_deva] verified/hin/data-26.parquet: kept 15,004,036 chars (120,019,892/180,000,000), HTTP 350.9 MiB\n"}
+,{"stream_name":"stdout","time":2338.789255047,"data":"  [hindi_deva] verified/hin/data-52.parquet: kept 15,011,427 chars (135,031,319/180,000,000), HTTP 350.4 MiB\n"}
+,{"stream_name":"stdout","time":2955.323447007,"data":"  [hindi_deva] verified/hin/data-7.parquet: kept 15,000,538 chars (150,031,857/180,000,000), HTTP 351.0 MiB\n"}
+,{"stream_name":"stdout","time":3555.056892609,"data":"  [hindi_deva] verified/hin/data-40.parquet: kept 15,001,704 chars (165,033,561/180,000,000), HTTP 348.2 MiB\n"}
+,{"stream_name":"stdout","time":3993.70911217,"data":"  [hindi_deva] verified/hin/data-2.parquet: kept 14,966,908 chars (180,000,469/180,000,000), HTTP 345.1 MiB\n"}
+,{"stream_name":"stdout","time":3994.030470908,"data":"  wrote hindi_deva_0000.jsonl.gz: 83081 docs, 180,000,469 chars, 94.8 MiB\n"}
+,{"stream_name":"stdout","time":3994.032534292,"data":"=== part-hindi_latn ===\n"}
+,{"stream_name":"stdout","time":4018.164445021,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0057_of_0063.parquet: kept 9,032,159 chars (9,032,159/90,000,000), HTTP 6.3 MiB\n"}
+,{"stream_name":"stdout","time":4040.349790211,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0027_of_0063.parquet: kept 9,000,204 chars (18,032,363/90,000,000), HTTP 6.1 MiB\n"}
+,{"stream_name":"stdout","time":4068.495125295,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0020_of_0063.parquet: kept 9,005,995 chars (27,038,358/90,000,000), HTTP 5.9 MiB\n"}
+,{"stream_name":"stdout","time":4092.498204107,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0017_of_0063.parquet: kept 9,009,555 chars (36,047,913/90,000,000), HTTP 5.7 MiB\n"}
+,{"stream_name":"stdout","time":4118.719768796,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0019_of_0063.parquet: kept 9,000,777 chars (45,048,690/90,000,000), HTTP 6.0 MiB\n"}
+,{"stream_name":"stdout","time":4144.667452018,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0021_of_0063.parquet: kept 9,036,051 chars (54,084,741/90,000,000), HTTP 5.7 MiB\n"}
+,{"stream_name":"stdout","time":4174.962108189,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0058_of_0063.parquet: kept 9,136,887 chars (63,221,628/90,000,000), HTTP 7.3 MiB\n"}
+,{"stream_name":"stdout","time":4195.184586185,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0063_of_0063.parquet: kept 9,001,964 chars (72,223,592/90,000,000), HTTP 5.9 MiB\n"}
+,{"stream_name":"stdout","time":4212.460077734,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0043_of_0063.parquet: kept 9,012,122 chars (81,235,714/90,000,000), HTTP 5.9 MiB\n"}
+,{"stream_name":"stdout","time":4241.623460351,"data":"  [hindi_latn] synthetic/hin_Latn/wiki_hin_Latn_0036_of_0063.parquet: kept 8,768,219 chars (90,003,933/90,000,000), HTTP 6.2 MiB\n"}
+,{"stream_name":"stdout","time":4241.73894647,"data":"  wrote hindi_latn_0000.jsonl.gz: 21936 docs, 90,003,933 chars, 28.5 MiB\n"}
+,{"stream_name":"stdout","time":4241.741635815,"data":"=== part-english ===\n"}
+,{"stream_name":"stdout","time":4257.734919509,"data":"  [english] sample/10BT/010_00000.parquet: kept 13,502,332 chars (13,502,332/135,000,000), HTTP 13.1 MiB\n"}
+,{"stream_name":"stdout","time":4272.933308192,"data":"  [english] sample/10BT/009_00000.parquet: kept 13,501,844 chars (27,004,176/135,000,000), HTTP 13.3 MiB\n"}
+,{"stream_name":"stdout","time":4288.203703986,"data":"  [english] sample/10BT/001_00000.parquet: kept 13,500,150 chars (40,504,326/135,000,000), HTTP 12.7 MiB\n"}
+,{"stream_name":"stdout","time":4304.23657548,"data":"  [english] sample/10BT/004_00000.parquet: kept 13,516,333 chars (54,020,659/135,000,000), HTTP 12.7 MiB\n"}
+,{"stream_name":"stdout","time":4320.330119326,"data":"  [english] sample/10BT/012_00000.parquet: kept 13,510,636 chars (67,531,295/135,000,000), HTTP 12.9 MiB\n"}
+,{"stream_name":"stdout","time":4335.966699281,"data":"  [english] sample/10BT/013_00000.parquet: kept 13,503,034 chars (81,034,329/135,000,000), HTTP 13.1 MiB\n"}
+,{"stream_name":"stdout","time":4349.591720731,"data":"  [english] sample/10BT/007_00000.parquet: kept 13,501,768 chars (94,536,097/135,000,000), HTTP 13.2 MiB\n"}
+,{"stream_name":"stdout","time":4366.479388015,"data":"  [english] sample/10BT/005_00000.parquet: kept 13,500,356 chars (108,036,453/135,000,000), HTTP 13.1 MiB\n"}
+,{"stream_name":"stdout","time":4382.226449866,"data":"  [english] sample/10BT/002_00000.parquet: kept 13,500,226 chars (121,536,679/135,000,000), HTTP 12.6 MiB\n"}
+,{"stream_name":"stdout","time":4398.684533341,"data":"  [english] sample/10BT/014_00000.parquet: kept 13,468,644 chars (135,005,323/135,000,000), HTTP 10.2 MiB\n"}
+,{"stream_name":"stdout","time":4398.894708818,"data":"  wrote english_0000.jsonl.gz: 45295 docs, 135,005,323 chars, 51.9 MiB\n"}
+,{"stream_name":"stdout","time":4398.944420753,"data":"====================================================================\n"}
+,{"stream_name":"stdout","time":4398.944468499,"data":"Step 1a summary (73.1 min) — output: /kaggle/working/results/step1a_data\n"}
+,{"stream_name":"stdout","time":4398.944476917,"data":"====================================================================\n"}
+,{"stream_name":"stdout","time":4398.94448263,"data":"  hinglish    :   5,690,365 /  45,000,000 chars ( 1.4%), shortfall 39,309,635, 53,945 docs, 1 shard(s)\n"}
+,{"stream_name":"stdout","time":4398.944488435,"data":"                dropped: short=6276, short_pieces=0, split=0, script=0, dup=75952, pii=17 {'email': 3, 'phone': 15, 'aadhaar': 1}, contam=15273 {'sealed_300': 0, 'older_150': 0, 'comi_lingua_test': 15273}\n"}
+,{"stream_name":"stdout","time":4398.94449599,"data":"  hindi_deva  : 180,000,469 / 180,000,000 chars (43.8%), shortfall 0, 83,081 docs, 1 shard(s)\n"}
+,{"stream_name":"stdout","time":4398.94450172,"data":"                dropped: short=2, short_pieces=0, split=385, script=1942, dup=1514, pii=207 {'email': 41, 'phone': 161, 'aadhaar': 14}, contam=35 {'sealed_300': 5, 'older_150': 0, 'comi_lingua_test': 30}\n"}
+,{"stream_name":"stdout","time":4398.944514006,"data":"                file_errors: 1\n"}
+,{"stream_name":"stdout","time":4398.94451806,"data":"  hindi_latn  :  90,003,933 /  90,000,000 chars (21.9%), shortfall 0, 21,936 docs, 1 shard(s)\n"}
+,{"stream_name":"stdout","time":4398.944521967,"data":"                dropped: short=1030, short_pieces=0, split=798, script=3, dup=6, pii=34 {'email': 4, 'phone': 5, 'aadhaar': 25}, contam=0 {'sealed_300': 0, 'older_150': 0, 'comi_lingua_test': 0}\n"}
+,{"stream_name":"stdout","time":4398.944526143,"data":"  english     : 135,005,323 / 135,000,000 chars (32.9%), shortfall 0, 45,295 docs, 1 shard(s)\n"}
+,{"stream_name":"stdout","time":4398.944529909,"data":"                dropped: short=0, short_pieces=1, split=513, script=4, dup=0, pii=1910 {'email': 1798, 'phone': 49, 'aadhaar': 90}, contam=0 {'sealed_300': 0, 'older_150': 0, 'comi_lingua_test': 0}\n"}
+,{"stream_name":"stdout","time":4398.944534233,"data":"--------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":4398.944538045,"data":"Total: 204,257 docs, 410,700,090 chars, 4 shard(s), 178.5 MiB compressed\n"}
+,{"stream_name":"stdout","time":4398.944541901,"data":"Failed stages: none\n"}
+,{"stream_name":"stderr","time":4404.743834273,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4404.744036853,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4405.084690795,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4405.084757363,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4406.493996771,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4406.637737342,"data":"[NbConvertApp] Writing 63375 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4411.046806711,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4412.224610151,"data":"[NbConvertApp] Writing 468950 bytes to __results__.html\n"}
+]

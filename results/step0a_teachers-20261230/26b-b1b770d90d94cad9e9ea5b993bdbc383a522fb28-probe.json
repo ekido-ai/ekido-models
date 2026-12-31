@@ -1,0 +1,15 @@
+{
+ "load_and_probe_seconds": 46.42807301899984,
+ "n_gpu_layers": 999,
+ "answer": "2 + 2",
+ "usage": {
+  "completion_tokens": 4,
+  "prompt_tokens": 21,
+  "total_tokens": 25,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish": "length",
+ "seconds": 0.3772779260002608
+}
