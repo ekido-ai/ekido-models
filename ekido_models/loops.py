@@ -20,6 +20,7 @@ import math
 import random
 import types
 import unicodedata
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, Sequence
 
@@ -41,6 +42,7 @@ class LoopConfig:
     start: int
     end: int
     loops: int = 1
+    backprop_loops: int | None = None
 
     def validate(self, num_layers: int) -> None:
         if not (0 <= self.start < self.end <= num_layers):
@@ -102,12 +104,27 @@ def sample_loops(
     rng: random.Random,
     stage_ends: Sequence[float] = (0.20, 0.50),
     stage_choices: Sequence[Sequence[int]] = ((1,), (1, 2), (1, 2, 4)),
+    *,
+    one_loop_override: bool = False,
 ) -> int:
     """Sample a loop count `k` for one logical step under the curriculum."""
     choices = curriculum_choices(step, total_steps, stage_ends=stage_ends, stage_choices=stage_choices)
+    if one_loop_override:
+        # Restart at each boundary, including the first step of a partial group of ten.
+        start = max((math.ceil(f * total_steps) for f in stage_ends if f <= step / total_steps), default=0)
+        if (step - start) % 10 == 0:
+            return 1
     if len(choices) == 1:
         return choices[0]
     return rng.choice(choices)
+
+
+def backprop_mask(loops: int, backprop_loops: int | None) -> tuple[bool, ...]:
+    """Mark the final passes that can record gradients. None keeps the full graph."""
+    limit = loops if backprop_loops is None else backprop_loops
+    if any(type(n) is not int or n < 1 for n in (loops, limit)):
+        raise ValueError("Loop counts must be positive integers")
+    return tuple(i >= loops - limit for i in range(loops))
 
 
 def bits_per_char(total_nll_nats: float, total_chars: int) -> float:
@@ -337,27 +354,35 @@ def _make_looped_forward():
         prelude_states = hidden_states if loops > 1 else None
 
         # Recurrent block: layers [start, end) run `loops` times with shared weights.
-        for r in range(loops):
-            if r > 0:
-                hidden_states = self.loop_bridge(hidden_states, prelude_states)
-                round_cache = (
-                    _RoundCache(past_key_values, num_layers + (r - 1) * block_len - start)
-                    if past_key_values is not None
-                    else None
+        for r, track in enumerate(backprop_mask(loops, cfg.backprop_loops)):
+            # Preserve outer no_grad for evaluation and the teacher. Avoid caching
+            # detached casts of shared weights for the later trainable passes.
+            with (nullcontext() if track else torch.no_grad()), (
+                nullcontext() if track else torch.autocast(
+                    hidden_states.device.type, enabled=torch.is_autocast_enabled(hidden_states.device.type),
+                    cache_enabled=False,
                 )
-            else:
-                round_cache = past_key_values
+            ):
+                if r > 0:
+                    hidden_states = self.loop_bridge(hidden_states, prelude_states)
+                    round_cache = (
+                        _RoundCache(past_key_values, num_layers + (r - 1) * block_len - start)
+                        if past_key_values is not None
+                        else None
+                    )
+                else:
+                    round_cache = past_key_values
 
-            for i in range(start, end):
-                hidden_states = self.layers[i](
-                    hidden_states,
-                    attention_mask=causal_mask_mapping[self.config.layer_types[i]],
-                    position_embeddings=position_embeddings,
-                    position_ids=position_ids,
-                    past_key_values=round_cache,
-                    use_cache=use_cache,
-                    **kwargs,
-                )
+                for i in range(start, end):
+                    hidden_states = self.layers[i](
+                        hidden_states,
+                        attention_mask=causal_mask_mapping[self.config.layer_types[i]],
+                        position_embeddings=position_embeddings,
+                        position_ids=position_ids,
+                        past_key_values=round_cache,
+                        use_cache=use_cache,
+                        **kwargs,
+                    )
 
         # Coda: layers [end, num_layers)
         for i in range(end, num_layers):
@@ -387,6 +412,7 @@ def wrap_qwen2_loops(
     loops: int = 1,
     bridge_dtype: Any = None,
     init_std: float = 0.02,
+    backprop_loops: int | None = None,
 ) -> Any:
     """Wrap a Hugging Face Qwen2 causal LM in-place so layers [start, end) loop `loops` times.
 
@@ -406,7 +432,7 @@ def wrap_qwen2_loops(
         start = d_start if start is None else start
         end = d_end if end is None else end
 
-    cfg = LoopConfig(start=start, end=end, loops=loops)
+    cfg = LoopConfig(start=start, end=end, loops=loops, backprop_loops=backprop_loops)
     cfg.validate(num_layers)
 
     device = backbone.norm.weight.device
