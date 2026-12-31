@@ -290,6 +290,8 @@ def _make_looped_forward():
     from transformers.masking_utils import create_causal_mask, create_sliding_window_causal_mask
     from transformers.modeling_outputs import BaseModelOutputWithPast
 
+    import inspect
+
     def looped_forward(
         self,
         input_ids: torch.LongTensor | None = None,
@@ -302,6 +304,14 @@ def _make_looped_forward():
     ) -> BaseModelOutputWithPast:
         if (input_ids is None) ^ (inputs_embeds is not None):
             raise ValueError("You must specify exactly one of input_ids or inputs_embeds")
+
+        # transformers 5.25+ passes the KV cache as `cache=` (older versions as `past_key_values=`). Take it from either, and hand
+        # each layer only one of them: if both reach a layer, `cache` wins and the per-round slots below are silently ignored.
+        given_cache = kwargs.pop("cache", None)
+        if past_key_values is None:
+            past_key_values = given_cache
+        layer_params = inspect.signature(type(self.layers[0]).forward).parameters
+        cache_arg = "cache" if "cache" in layer_params else "past_key_values"
 
         if inputs_embeds is None:
             inputs_embeds = self.embed_tokens(input_ids)
@@ -321,7 +331,7 @@ def _make_looped_forward():
                 "config": self.config,
                 "inputs_embeds": inputs_embeds,
                 "attention_mask": attention_mask,
-                "past_key_values": past_key_values,
+                ("cache" if "cache" in inspect.signature(create_causal_mask).parameters else "past_key_values"): past_key_values,
                 "position_ids": position_ids,
             }
             causal_mask_mapping = {
@@ -345,7 +355,7 @@ def _make_looped_forward():
                 attention_mask=causal_mask_mapping[self.config.layer_types[i]],
                 position_embeddings=position_embeddings,
                 position_ids=position_ids,
-                past_key_values=past_key_values,
+                **{cache_arg: past_key_values},
                 use_cache=use_cache,
                 **kwargs,
             )
@@ -379,7 +389,7 @@ def _make_looped_forward():
                         attention_mask=causal_mask_mapping[self.config.layer_types[i]],
                         position_embeddings=position_embeddings,
                         position_ids=position_ids,
-                        past_key_values=round_cache,
+                        **{cache_arg: round_cache},
                         use_cache=use_cache,
                         **kwargs,
                     )
@@ -391,16 +401,14 @@ def _make_looped_forward():
                 attention_mask=causal_mask_mapping[self.config.layer_types[i]],
                 position_embeddings=position_embeddings,
                 position_ids=position_ids,
-                past_key_values=past_key_values,
+                **{cache_arg: past_key_values},
                 use_cache=use_cache,
                 **kwargs,
             )
 
         hidden_states = self.norm(hidden_states)
-        return BaseModelOutputWithPast(
-            last_hidden_state=hidden_states,
-            past_key_values=past_key_values if use_cache else None,
-        )
+        out_field = "cache" if "cache" in BaseModelOutputWithPast.__dataclass_fields__ else "past_key_values"
+        return BaseModelOutputWithPast(last_hidden_state=hidden_states, **{out_field: past_key_values if use_cache else None})
 
     return looped_forward
 
