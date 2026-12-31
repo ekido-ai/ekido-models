@@ -1,0 +1,36 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "mode": "probe",
+ "scores": {},
+ "ok": true,
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "gpu": "Tesla T4",
+ "transformers": "5.25.0",
+ "peft": "0.22.0",
+ "tokenizers": "0.23.3",
+ "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+ "config": "qwen3_5",
+ "text_config": "qwen3_5_text",
+ "tokenizer": "Qwen3_5Tokenizer",
+ "class": "Qwen3_5ForCausalLM",
+ "loading": {
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "mismatched_keys": [],
+  "error_msgs": []
+ },
+ "dtype": "torch.float16",
+ "load_seconds": 96.786773845,
+ "seconds": 203.88975954499998,
+ "prompt": "What is 2 + 2?",
+ "answer": "\n\n2 + ",
+ "ids": [
+  271,
+  17,
+  478,
+  220
+ ],
+ "generation_seconds": 107.09639078800001,
+ "peak_mib": 3855.779296875
+}

@@ -1,0 +1,12 @@
+git init -q /tmp/step0-mr9z7un5/core
+git -C /tmp/step0-mr9z7un5/core fetch --depth=1 https://github.com/ekido-ai/ekido-core.git 686ce60498caacb5d87e5daf44bf9277ec5241d6
+From https://github.com/ekido-ai/ekido-core
+ * branch            686ce60498caacb5d87e5daf44bf9277ec5241d6 -> FETCH_HEAD
+git -C /tmp/step0-mr9z7un5/core checkout --detach FETCH_HEAD
+HEAD is now at 686ce60 chore: the review order knows ekido-models (#191)
+git init -q /tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28
+git -C /tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28 fetch --depth=1 https://github.com/ggml-org/llama.cpp.git b1b770d90d94cad9e9ea5b993bdbc383a522fb28
+From https://github.com/ggml-org/llama.cpp
+ * branch            b1b770d90d94cad9e9ea5b993bdbc383a522fb28 -> FETCH_HEAD
+git -C /tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28 checkout --detach FETCH_HEAD
+HEAD is now at b1b770d examples : remove explict version from test-cmake (#32191)

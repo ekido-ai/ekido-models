@@ -1,0 +1,39 @@
+[{"stream_name":"stderr","time":8.113616131,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.113658889,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.113665712,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.11367006,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.710865127,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.710897361,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.710901866,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.710905517,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.925152659,"data":"revision-qwen\n"}
+,{"stream_name":"stdout","time":10.083872038,"data":"revision-gemma\n"}
+,{"stream_name":"stdout","time":10.221187103,"data":"install\n"}
+,{"stream_name":"stdout","time":29.349473353,"data":"hardware\n"}
+,{"stream_name":"stdout","time":29.766277788,"data":"checkout\n"}
+,{"stream_name":"stdout","time":30.91698412,"data":"install-core\n"}
+,{"stream_name":"stdout","time":36.866580345,"data":"runtime\n"}
+,{"stream_name":"stdout","time":37.479119455,"data":"detect-gpus\n"}
+,{"stream_name":"stdout","time":37.516827112,"data":"Detected GPUs: 2 plan: [[(0, 'qwen'), (1, 'gemma')]]\n"}
+,{"stream_name":"stdout","time":37.517724066,"data":"check-data\n"}
+,{"stream_name":"stdout","time":37.573963739999996,"data":"run-candidates\n"}
+,{"stream_name":"stdout","time":37.576798239,"data":"candidate-qwen\n"}
+,{"stream_name":"stdout","time":969.317830881,"data":"candidate-gemma\n"}
+,{"stream_name":"stdout","time":969.342855252,"data":"qwen ok {'300 sealed reviews': 93, '150 reviews of 28 December': 32} {'300 sealed reviews': 282, '150 reviews of 28 December': 138}\n"}
+,{"stream_name":"stdout","time":969.342880192,"data":"  vs old fixed 29 broke 11 gain 6.00 pp 95% [2.0, 10.33]\n"}
+,{"stream_name":"stdout","time":969.34288685,"data":"  vs more fixed 24 broke 10 gain 4.67 pp 95% [1.0, 8.67]\n"}
+,{"stream_name":"stdout","time":969.342892847,"data":"gemma ok {'300 sealed reviews': 68, '150 reviews of 28 December': 25} {'300 sealed reviews': 283, '150 reviews of 28 December': 141}\n"}
+,{"stream_name":"stdout","time":969.342898218,"data":"  vs old fixed 29 broke 10 gain 6.33 pp 95% [2.33, 10.33]\n"}
+,{"stream_name":"stdout","time":969.342904156,"data":"  vs more fixed 24 broke 9 gain 5.00 pp 95% [1.33, 9.0]\n"}
+,{"stream_name":"stdout","time":969.342909269,"data":"GPUs: 2 | plan: [[(0, 'qwen'), (1, 'gemma')]]\n"}
+,{"stream_name":"stdout","time":969.342914503,"data":"Failed stages: none\n"}
+,{"stream_name":"stdout","time":969.342919523,"data":"0.27 hours. Results in /kaggle/working/results/step0b_candidates\n"}
+,{"stream_name":"stderr","time":972.332638111,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":972.332675501,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":972.659704169,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":972.659730787,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":973.593192886,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":973.676728002,"data":"[NbConvertApp] Writing 36927 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":976.263300931,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":976.854508582,"data":"[NbConvertApp] Writing 359353 bytes to __results__.html\n"}
+]

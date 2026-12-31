@@ -1,0 +1,12 @@
+git init -q /tmp/step0-5zufuxzp/core
+git -C /tmp/step0-5zufuxzp/core fetch --depth=1 https://github.com/ekido-ai/ekido-core.git 686ce60498caacb5d87e5daf44bf9277ec5241d6
+From https://github.com/ekido-ai/ekido-core
+ * branch            686ce60498caacb5d87e5daf44bf9277ec5241d6 -> FETCH_HEAD
+git -C /tmp/step0-5zufuxzp/core checkout --detach FETCH_HEAD
+HEAD is now at 686ce60 chore: the review order knows ekido-models (#191)
+git init -q /tmp/step0-5zufuxzp/workers
+git -C /tmp/step0-5zufuxzp/workers fetch --depth=1 https://github.com/ekido-ai/ekido-workers.git main
+From https://github.com/ekido-ai/ekido-workers
+ * branch            main       -> FETCH_HEAD
+git -C /tmp/step0-5zufuxzp/workers checkout --detach FETCH_HEAD
+HEAD is now at bf46fdd fix(verifier): free candidate and reference models before loading next model (#75)

@@ -1,0 +1,335 @@
+{
+ "pins": [
+  "transformers==5.25.0",
+  "peft==0.22.0",
+  "tokenizers==0.23.3"
+ ],
+ "models": {
+  "qwen": "Qwen/Qwen3.5-2B",
+  "gemma": "google/gemma-4-E2B-it"
+ },
+ "revisions": {
+  "qwen": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "gemma": "4adf15748de9e1a0097b6274cee9c15836c41c37"
+ },
+ "core": "686ce60498caacb5d87e5daf44bf9277ec5241d6",
+ "package": "v0.4.7",
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+ "stages": {
+  "revision-qwen": {
+   "ok": true,
+   "seconds": 0.33525199199999633
+  },
+  "revision-gemma": {
+   "ok": true,
+   "seconds": 0.2958096570000066
+  },
+  "install": {
+   "ok": true,
+   "seconds": 18.82188946299999
+  },
+  "hardware": {
+   "ok": true,
+   "seconds": 0.41556598200000394
+  },
+  "checkout": {
+   "ok": true,
+   "seconds": 1.4509038559999965
+  },
+  "install-core": {
+   "ok": true,
+   "seconds": 6.244463128000007
+  },
+  "detect-gpus": {
+   "ok": true,
+   "seconds": 0.038168995999996014
+  },
+  "check-data": {
+   "ok": true,
+   "seconds": 0.012937395999983892
+  },
+  "text-qwen": {
+   "ok": true,
+   "seconds": 207.79497020300002
+  },
+  "text-gemma": {
+   "ok": true,
+   "seconds": 103.58286068999996
+  },
+  "cuda": {
+   "ok": true,
+   "seconds": 0.01768731699996806
+  },
+  "build-pin": {
+   "ok": true,
+   "seconds": 2122.0330002120004
+  },
+  "qwen-gguf": {
+   "ok": true,
+   "seconds": 11.417699887000254
+  },
+  "gemma-gguf": {
+   "ok": true,
+   "seconds": 21.42369607699993
+  },
+  "teacher-26b": {
+   "ok": true,
+   "seconds": 374.52807501000007
+  },
+  "load-26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": {
+   "ok": true,
+   "seconds": 187.22411955400003
+  },
+  "score-26b": {
+   "ok": true,
+   "seconds": 138.86181702400017
+  },
+  "26b-0-300": {
+   "ok": true,
+   "seconds": 29.6685877660002
+  },
+  "26b-0-150": {
+   "ok": true,
+   "seconds": 13.468559709000147
+  },
+  "26b-6-300": {
+   "ok": true,
+   "seconds": 63.35287510099988
+  },
+  "26b-6-150": {
+   "ok": true,
+   "seconds": 32.343817186999786
+  },
+  "teacher-31b": {
+   "ok": true,
+   "seconds": 908.2822812090003
+  },
+  "load-31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": {
+   "ok": true,
+   "seconds": 721.1567245020001
+  },
+  "score-31b": {
+   "ok": true,
+   "seconds": 627.9639149889999
+  },
+  "31b-0-300": {
+   "ok": true,
+   "seconds": 112.89344304299993
+  },
+  "31b-0-150": {
+   "ok": true,
+   "seconds": 54.23896669499982
+  },
+  "31b-6-300": {
+   "ok": true,
+   "seconds": 306.71999570299977
+  },
+  "31b-6-150": {
+   "ok": true,
+   "seconds": 154.0835302270002
+  }
+ },
+ "skipped": {},
+ "max_new_tokens": 4,
+ "temperature": 0,
+ "eval_sha256": "8012187aed68f5fe45751e8179e122b8c88f1995e94ee1e7f1fecc0e4ef9c60a",
+ "gpus_sha256": "f5329b9120cefe0c24bc5e5aaefc7de23d659e9cd9c424b7e40cb7abdd82cab5",
+ "gpu_count": 2,
+ "gpu_plan": [
+  [
+   [
+    0,
+    "qwen"
+   ],
+   [
+    1,
+    "gemma"
+   ]
+  ]
+ ],
+ "train_rows": 1001,
+ "test_sha256": "d97710c131418baf4369b7ee4aeb14fe748db74d81c289918a533855dbf8d12b",
+ "test_rows": {
+  "300 sealed reviews": 300,
+  "150 reviews of 28 December": 150
+ },
+ "overlap": 0,
+ "ggufs": {
+  "qwen-gguf": [
+   "unsloth/Qwen3.5-2B-GGUF",
+   "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+   "Qwen3.5-2B-Q4_0.gguf"
+  ],
+  "gemma-gguf": [
+   "ggml-org/gemma-4-E2B-it-GGUF",
+   "2a8538c2e2d4687953a86c422c7c623cfd022880",
+   "gemma-4-E2B-it-Q4_0.gguf"
+  ],
+  "26b": [
+   "ggml-org/gemma-4-26B-A4B-it-GGUF",
+   "1ca99aae748b4b01f609fa51eb23682ee5f00b85",
+   "gemma-4-26B-A4B-it-Q4_0.gguf"
+  ],
+  "31b": [
+   "ggml-org/gemma-4-31B-it-GGUF",
+   "f39d380138390ea246513ff0f087352f3cfc3a1b",
+   "gemma-4-31B-it-Q4_0.gguf"
+  ]
+ },
+ "pin": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28",
+ "fallback": "v1.2.0",
+ "builds": {
+  "b1b770d90d94cad9e9ea5b993bdbc383a522fb28": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28"
+ },
+ "parallel": 4,
+ "ctx_size": 8192,
+ "servers": {
+  "qwen-gguf": [
+   "/tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28/build/bin/llama-server",
+   "-m",
+   "/tmp/step0-mr9z7un5/tmplm_hx35b/Qwen3.5-2B-Q4_0.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18089",
+   "--alias",
+   "local",
+   "--n-gpu-layers",
+   "999",
+   "--split-mode",
+   "layer",
+   "--tensor-split",
+   "1,1",
+   "--parallel",
+   "4",
+   "--ctx-size",
+   "8192",
+   "--jinja",
+   "--reasoning",
+   "off"
+  ],
+  "gemma-gguf": [
+   "/tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28/build/bin/llama-server",
+   "-m",
+   "/tmp/step0-mr9z7un5/tmpncaarls5/gemma-4-E2B-it-Q4_0.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18089",
+   "--alias",
+   "local",
+   "--n-gpu-layers",
+   "999",
+   "--split-mode",
+   "layer",
+   "--tensor-split",
+   "1,1",
+   "--parallel",
+   "4",
+   "--ctx-size",
+   "8192",
+   "--jinja",
+   "--reasoning",
+   "off"
+  ],
+  "26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": [
+   "/tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28/build/bin/llama-server",
+   "-m",
+   "/tmp/step0-mr9z7un5/tmpt86gukjh/gemma-4-26B-A4B-it-Q4_0.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18089",
+   "--alias",
+   "local",
+   "--n-gpu-layers",
+   "999",
+   "--split-mode",
+   "layer",
+   "--tensor-split",
+   "1,1",
+   "--parallel",
+   "4",
+   "--ctx-size",
+   "8192",
+   "--jinja",
+   "--reasoning",
+   "off"
+  ],
+  "31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": [
+   "/tmp/step0-mr9z7un5/b1b770d90d94cad9e9ea5b993bdbc383a522fb28/build/bin/llama-server",
+   "-m",
+   "/tmp/step0-mr9z7un5/tmpt7w4o5md/gemma-4-31B-it-Q4_0.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "18089",
+   "--alias",
+   "local",
+   "--n-gpu-layers",
+   "999",
+   "--split-mode",
+   "layer",
+   "--tensor-split",
+   "1,1",
+   "--parallel",
+   "4",
+   "--ctx-size",
+   "8192",
+   "--jinja",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "n_gpu_layers_used": {
+  "qwen-gguf": 999,
+  "gemma-gguf": 999,
+  "26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": 999,
+  "31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": 999
+ },
+ "n_gpu_layers_tried": {
+  "qwen-gguf": [
+   {
+    "n_gpu_layers": 999,
+    "ok": true
+   }
+  ],
+  "gemma-gguf": [
+   {
+    "n_gpu_layers": 999,
+    "ok": true
+   }
+  ],
+  "26b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": [
+   {
+    "n_gpu_layers": 999,
+    "ok": true
+   }
+  ],
+  "31b-b1b770d90d94cad9e9ea5b993bdbc383a522fb28": [
+   {
+    "n_gpu_layers": 999,
+    "ok": true
+   }
+  ]
+ },
+ "teacher_plan": {
+  "run": [
+   "26b",
+   "31b"
+  ],
+  "skip": {},
+  "parallel": 4,
+  "ctx_size": 8192,
+  "split_args": [
+   "--split-mode",
+   "layer",
+   "--tensor-split",
+   "1,1"
+  ],
+  "n_gpu_layers": [
+   999
+  ]
+ },
+ "seconds": 3776.886219741
+}

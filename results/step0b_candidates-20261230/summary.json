@@ -1,0 +1,114 @@
+{
+ "gpu_count": 2,
+ "gpu_plan": [
+  [
+   [
+    0,
+    "qwen"
+   ],
+   [
+    1,
+    "gemma"
+   ]
+  ]
+ ],
+ "results": {
+  "qwen": {
+   "ok": true,
+   "seconds": 929.612207885,
+   "peak_mib": 6006.07763671875,
+   "training_seconds": 500.24792191999995,
+   "tokens_per_second": 244.2348976304969,
+   "skipped_steps": 11,
+   "paired": {
+    "old": {
+     "fixed": 29,
+     "broke": 11,
+     "gain": 18,
+     "gain_pp": 6.0,
+     "draws": 10000,
+     "seed": 1,
+     "range95_pp": [
+      2.0,
+      10.333333333333334
+     ]
+    },
+    "more": {
+     "fixed": 24,
+     "broke": 10,
+     "gain": 14,
+     "gain_pp": 4.666666666666667,
+     "draws": 10000,
+     "seed": 1,
+     "range95_pp": [
+      1.0,
+      8.666666666666666
+     ]
+    }
+   },
+   "tokens_per_100_chars": {
+    "english": 21.69167803547067,
+    "hindi": 43.9531057178116,
+    "hinglish": 31.858649500068484
+   },
+   "before": {
+    "300 sealed reviews": 93,
+    "150 reviews of 28 December": 32
+   },
+   "after": {
+    "300 sealed reviews": 282,
+    "150 reviews of 28 December": 138
+   }
+  },
+  "gemma": {
+   "ok": true,
+   "seconds": 646.959736947,
+   "peak_mib": 12747.2734375,
+   "training_seconds": 292.21850868900003,
+   "tokens_per_second": 374.8188316044301,
+   "skipped_steps": 5,
+   "paired": {
+    "old": {
+     "fixed": 29,
+     "broke": 10,
+     "gain": 19,
+     "gain_pp": 6.333333333333333,
+     "draws": 10000,
+     "seed": 1,
+     "range95_pp": [
+      2.3333333333333335,
+      10.333333333333334
+     ]
+    },
+    "more": {
+     "fixed": 24,
+     "broke": 9,
+     "gain": 15,
+     "gain_pp": 5.0,
+     "draws": 10000,
+     "seed": 1,
+     "range95_pp": [
+      1.3333333333333333,
+      9.0
+     ]
+    }
+   },
+   "tokens_per_100_chars": {
+    "english": 21.43587994542974,
+    "hindi": 28.67132867132867,
+    "hinglish": 27.297630461580606
+   },
+   "before": {
+    "300 sealed reviews": 68,
+    "150 reviews of 28 December": 25
+   },
+   "after": {
+    "300 sealed reviews": 283,
+    "150 reviews of 28 December": 141
+   }
+  }
+ },
+ "skipped": {},
+ "failed": [],
+ "seconds": 959.4192801549999
+}
