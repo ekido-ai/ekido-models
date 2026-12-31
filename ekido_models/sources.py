@@ -19,9 +19,27 @@ class Source:
     what: str
     use: str  # "train", "test", "train+test", "check" (licence still to be read) or "no"
     why: str = ""
+    revision: str = ""
 
 
 SOURCES = (
+    Source("PHINC", "https://huggingface.co/datasets/LingoIITGN/PHINC", "cc-by-4.0",
+           "PHINC.csv: only Sentence (Hinglish). Exclude English_Translation.", "train",
+           revision="44b5471df75e508b9d6fcdbcc93df04bb1e84056"),
+    Source("HinGE", "https://huggingface.co/datasets/LingoIITGN/HinGE", "cc-by-4.0",
+           "HinGE.csv: each item in Human-generated Hinglish. Exclude Hindi, English, WAC, PAC and ratings.", "train",
+           revision="e25a10382d9adb77f3a4f03b721fbd0a43c0de4c"),
+    Source("Dakshina", "https://github.com/google-research-datasets/dakshina", "cc-by-sa-4.0",
+           "hi/romanized/hi.romanized.rejoined.tsv column 2 only, Wikipedia Hindi romanised by native speakers. "
+           "Exclude prompts, split and aligned copies, lexicons, native text and other languages.", "train",
+           "Share-alike applies. The model card must name Dakshina and its licence. "
+           "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar "
+           "(generation 1590618303711280, Hindi TSV SHA256 b76ed65680986c8f93552a5946c97f02b1c48a2ed9491fa42cea64f094c12894).",
+           revision="v1.0"),
+    Source("Hinglish-TOP", "https://github.com/google-research-datasets/Hinglish-TOP-Dataset", "apache-2.0",
+           "Dataset/Human Annotated Data/ train.tsv, validation.tsv and test.tsv: cs_query only. "
+           "Exclude Synthetically Generated Data, English, parses and domains.", "train",
+           revision="fdd3998a6573130659bfa1ce4b1ebe698df2bf3a"),
     Source("Sangraha (AI4Bharat)", "https://huggingface.co/datasets/ai4bharat/sangraha", "cc-by-4.0",
            "Hindi text: 34.5 billion tokens, partly translated and partly in Latin letters", "train"),
     Source("COMI-LINGUA (IIT Gandhinagar)", "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA", "cc-by-4.0",

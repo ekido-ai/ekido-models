@@ -14,6 +14,7 @@ One Kaggle notebook per step. Nothing in them needs a key or a login: models and
 | Notebook | What it does | Accelerator | Kaggle time |
 |---|---|---|---|
 | `step1a_data.ipynb` | Streams about 450 million characters of Hindi (Sangraha verified), romanised Hindi (Sangraha synthetic `hin_Latn`), Hinglish (COMI-LINGUA `Sentences` column only) and English (FineWeb `sample-10BT`). Filters by length, script, duplicates, personal data and test contamination (300 sealed reviews, 150 older reviews and all COMI-LINGUA test sentences). Writes gzip JSON-lines shards (~100 MB each), `manifest.json` and `README.md` to `/kaggle/working/results/step1a_data/` | **CPU (no GPU needed)**, Internet on | about 20 to 45 minutes |
+| `step1a_extra.ipynb` | Filters human PHINC, HinGE, Dakshina Hindi and Hinglish-TOP. Mount step1a_data to remove overlaps, then mount both outputs for step 1b. | CPU, Internet on | Small files only |
 | `step1b_read.ipynb` | Reads step-1a shards (SHA-256 checked) in rounds A–D (10M, 30M, 100M tokens, then more only if the curve still rises) with rank-64 LoRA (attention + MLP projections, embeddings frozen, fp16, packing with EOS, 30-min resumable checkpoints under `/kaggle/working/adapter/`). Measures BPC (COMI-LINGUA test split by script + held-out slices of every step-1a part including English, stopping if English BPC worsens >5%) and 300 sealed / 150 older reviews via step-0b task training on a copy before and after each round | GPU T4 or GPU T4 x2, Internet on | estimate: see summary |
 
 ## Step 2: the sellers' work, at scale

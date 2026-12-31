@@ -27,6 +27,7 @@ Ends with: one base and one teacher picked by numbers.
 
 **Step 1: the base reads Hindi and Hinglish (about 20 to 30 Kaggle hours)**
 - The reading material is built by `notebooks/step1a_data.ipynb` (CPU only); COMI-LINGUA's translation (`MT`) and normalisation (`TN`) columns are excluded because they started from Llama 3.3 and GPT-OSS outputs, and Llama's licence requires "Llama" in the name of any model trained on its outputs.
+- On 31 Dec Piyush added PHINC, human HinGE, Dakshina Hindi and human Hinglish-TOP in `notebooks/step1a_extra.ipynb`. Mount its output with step 1a for step 1b.
 - Mix: Sangraha checked Hindi, Sangraha Latin-letter Hindi, COMI-LINGUA text (minus the test part), teacher-written Hinglish business text, and about 30% English so it doesn't forget.
 - First size: about 100 million tokens, run in rounds by `notebooks/step1b_read.ipynb` (A: 10M, B: 30M, C: 100M, D: more only if the curve still rises; stop if English bits per character get more than 5% worse than before training). On 30 Dec the laptop did ~1,450 tokens/s for 1.5B; measure the T4 speed in step 0 and size from that.
 - LoRA continued pre-training in fp16 (T4 has no bf16); watch for loss spikes, keep checkpoints.

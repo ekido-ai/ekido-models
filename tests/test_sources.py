@@ -5,6 +5,21 @@ from ekido_models import check, sources
 
 
 class Sources(unittest.TestCase):
+    def test_extra_hinglish_sources(self):
+        by_name = {s.name: s for s in sources.SOURCES}
+        for name, licence, revision, included, excluded in [
+            ("PHINC", "cc-by-4.0", "44b5471df75e508b9d6fcdbcc93df04bb1e84056", "Sentence", "English_Translation"),
+            ("HinGE", "cc-by-4.0", "e25a10382d9adb77f3a4f03b721fbd0a43c0de4c", "Human-generated Hinglish", "WAC, PAC"),
+            ("Dakshina", "cc-by-sa-4.0", "v1.0", "hi.romanized.rejoined.tsv", "lexicons"),
+            ("Hinglish-TOP", "apache-2.0", "fdd3998a6573130659bfa1ce4b1ebe698df2bf3a", "cs_query", "Synthetically Generated Data"),
+        ]:
+            s = by_name[name]
+            self.assertTrue(sources.usable(s))
+            self.assertEqual((s.licence, s.revision), (licence, revision))
+            self.assertIn(included, s.what)
+            self.assertIn(excluded, s.what)
+        self.assertIn("model card", by_name["Dakshina"].why)
+
     def test_the_list_as_it_is_has_no_problem(self):
         self.assertEqual(check.problems_in_sources(), [])
 

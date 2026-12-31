@@ -108,7 +108,35 @@ def find_step1a_dir(search_root: Path | str, max_depth: int = 5) -> Path:
         parts = c.parts
         if len(parts) >= 2 and parts[-2:] == ("results", "step1a_data"):
             return c
-    return unique[0]
+    for c in unique:
+        if json.loads((c / "manifest.json").read_text(encoding="utf-8")).get("name") != "step1a_extra":
+            return c
+    raise FileNotFoundError(f"Only step1a_extra found under {root}")
+
+
+def add_step1a_extra(search_root: Path | str, grouped: dict[str, list[Path]]) -> dict[str, Any] | None:
+    """Verify the optional extra shard before adding it to the existing Hinglish split."""
+    candidates = []
+    for path in sorted(Path(search_root).rglob("manifest.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (UnicodeError, json.JSONDecodeError):
+            if path.parent.name == "step1a_extra":
+                raise
+            continue
+        if path.parent.name == "step1a_extra" or (isinstance(data, dict) and data.get("name") == "step1a_extra"):
+            candidates.append(path.parent)
+    if not candidates:
+        return None
+    if len(candidates) != 1:
+        raise ValueError(f"Mount only one step1a_extra run: {candidates}")
+    base = candidates[0]
+    manifest, checked = load_and_verify_manifest(base)
+    if len(checked) != 1 or checked[0]["part"] != "hinglish" or checked[0]["file"] != "hinglish_extra_0000.jsonl.gz":
+        raise ValueError(f"Unexpected step1a_extra shards in {base}")
+    path = base / checked[0]["file"]
+    grouped["hinglish"].append(path)
+    return {"path": str(path), "verified_shards": checked, "sources": manifest.get("sources", {})}
 
 
 def load_and_verify_manifest(
